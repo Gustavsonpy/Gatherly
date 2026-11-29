@@ -272,7 +272,8 @@
           <div id="participants-card" class="flex flex-col gap-4 p-4 rounded-md bg-gray-50">
             <div class="flex justify-between items-center">
               <h2 class="text-[12px] font-bold">Participantes ({{ participantsCount() }})</h2>
-              <a href="#" class="text-[10px] text-primary-accent">Ver todos</a>
+              <button type="button" (click)="setActiveTab('participants')"
+                      class="text-[10px] text-primary-accent cursor-pointer">Ver todos</button>
             </div>
 
             <div class="flex items-center -space-x-2">
