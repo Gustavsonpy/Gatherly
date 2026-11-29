@@ -4,12 +4,13 @@ import { EventModel, ParticipantModel } from '../../core/event/event.model';
 import { EventService } from '../../core/event/event.service';
 import { DatePipe, TitleCasePipe } from '@angular/common';
 import { GenericButton } from '../buttons/generic-button';
+import { Icon } from '../icon/icon';
 
 const MAX_AVATARS = 4;
 
 @Component({
   selector: 'event-row',
-  imports: [DatePipe, TitleCasePipe, GenericButton],
+  imports: [DatePipe, TitleCasePipe, GenericButton, Icon],
   templateUrl: './event-row.html',
 })
 export class EventRow implements OnInit {

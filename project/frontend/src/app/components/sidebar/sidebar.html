@@ -1,7 +1,7 @@
 <!-- Barra superior: aparece só no celular (some a partir de md) -->
-<header class="md:hidden sticky top-0 z-30 flex items-center justify-between h-14 px-4 bg-white border-b border-gray-200">
+<header class="md:hidden sticky top-0 z-30 flex items-center justify-between h-14 px-4 bg-surface border-b border-line">
     <button type="button" (click)="toggleMenu()" aria-label="Abrir menu" [attr.aria-expanded]="menuOpen()"
-            class="p-2 -ml-2 rounded-lg cursor-pointer hover:bg-gray-100">
+            class="p-2 -ml-2 rounded-lg cursor-pointer hover:bg-surface-muted">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -22,7 +22,7 @@
     Celular: menu lateral fixo, escondido fora da tela (-translate-x-full) até abrir.
     A partir de md: volta a ser a sidebar fixa ao lado do conteúdo.
 -->
-<aside class="fixed inset-y-0 left-0 z-50 flex flex-col justify-between items-center w-64 py-4 bg-white border-r border-gray-200
+<aside class="fixed inset-y-0 left-0 z-50 flex flex-col justify-between items-center w-64 py-4 bg-surface border-r border-line
               transition-transform duration-200 md:sticky md:top-0 md:h-dvh md:translate-x-0 md:z-40"
        [class.-translate-x-full]="!menuOpen()">
     <section class="flex items-center">
@@ -33,28 +33,28 @@
         <div class="flex flex-col">
             <ul class="flex flex-col gap-5">
                 <a routerLink="/homepage" routerLinkActive="bg-primary-light text-primary font-medium" class="flex gap-5 -mx-3 -my-2 px-3 py-2 rounded-lg" (click)="closeMenu()">
-                    <img src="icons/home.svg" alt="Home icon">
+                    <app-icon name="home" class="w-4 h-4 self-center" />
                     <li>Home</li>
                 </a>
                 <a routerLink="/events" routerLinkActive="bg-primary-light text-primary font-medium" class="flex gap-5 -mx-3 -my-2 px-3 py-2 rounded-lg" (click)="closeMenu()">
-                    <img src="icons/calendar-sm-black.svg" alt="Evento icon">
+                    <app-icon name="calendar-sm" class="w-4 h-4 self-center" />
                     <li>Eventos</li>
                 </a>
                 <a routerLink="/my-events" routerLinkActive="bg-primary-light text-primary font-medium" class="flex gap-5 -mx-3 -my-2 px-3 py-2 rounded-lg" (click)="closeMenu()">
-                    <img src="icons/user.svg" alt="Meus eventos icon">
+                    <app-icon name="user" class="w-4 h-4 self-center" />
                     <li>Meus eventos</li>
                 </a>
                 <a routerLink="/history" routerLinkActive="bg-primary-light text-primary font-medium" class="flex gap-5 -mx-3 -my-2 px-3 py-2 rounded-lg" (click)="closeMenu()">
-                    <img src="icons/historico.svg" alt="Histórico icon">
+                    <app-icon name="historico" class="w-4 h-4 self-center" />
                     <li>Histórico</li>
                 </a>
                 <a routerLink="/settings" routerLinkActive="bg-primary-light text-primary font-medium" class="flex gap-5 -mx-3 -my-2 px-3 py-2 rounded-lg" (click)="closeMenu()">
-                    <img src="icons/configuracao.svg" alt="Configuraçao icon">
+                    <app-icon name="configuracao" class="w-4 h-4 self-center" />
                     <li>Configurações</li>
                 </a>
                 @if (isAdmin()) {
                     <a routerLink="/admin" routerLinkActive="bg-primary-light text-primary font-medium" class="flex gap-5 -mx-3 -my-2 px-3 py-2 rounded-lg">
-                        <img src="icons/admin.svg" alt="Administração icon">
+                        <app-icon name="admin" class="w-3.5 h-3.5 self-center" />
                         <li>Administração</li>
                     </a>
                 }
@@ -66,7 +66,7 @@
         <div id="user-info">
             <div class="flex items-center gap-3">
                 <img src="{{ userPhoto() }}" alt="user photo"
-                    class="w-11 h-11 rounded-full object-cover bg-black border-2 border-gray-50">
+                    class="w-11 h-11 rounded-full object-cover bg-black border-2 border-surface">
                 <p>{{ usernamee() }}</p>
             </div>
         </div>

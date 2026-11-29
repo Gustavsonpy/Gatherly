@@ -1,4 +1,4 @@
-<div class="flex flex-col gap-4 p-4 border border-primary-dark rounded-md"
+<div class="flex flex-col gap-4 p-4 border border-primary-dark rounded-md bg-surface"
      [class.h-full]="!compact()">
   <div class="flex justify-between items-center">
     <h1 class="font-bold text-[12px]">Comentários</h1>
@@ -21,13 +21,13 @@
                 <span class="px-1.5 py-0.5 rounded-sm bg-primary/10 text-primary-accent text-[8px]">Anfitrião</span>
               }
             </span>
-            <span class="text-gray-400">{{ comment.text }}</span>
+            <span class="text-fg-soft">{{ comment.text }}</span>
           </div>
           <span class="text-[10px] text-gray-400" [title]="comment.registerDate | date:'dd/MM/yyyy HH:mm'">{{ timeAgo(comment.registerDate) }}</span>
         </div>
-        <hr class="border-gray-200">
+        <hr class="border-line">
       } @empty {
-        <span class="text-[11px] text-gray-400">Nenhum comentário ainda.</span>
+        <span class="text-[11px] text-subtle">Nenhum comentário ainda.</span>
       }
     </div>
 

@@ -1,10 +1,11 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
+import { Icon } from '../icon/icon';
 
 @Component({
   selector: 'card-event',
-  imports: [DatePipe],
+  imports: [DatePipe, Icon],
   templateUrl: './card-event.html',
   styleUrl: './card-event.css',
 })

@@ -26,6 +26,7 @@ import { compressImage } from '../../core/utils/image-compressor';
 import { ToastService } from '../../core/toaster/toaster.service';
 import { ToasterComponent } from '../../components/toaster/toaster';
 import { ToasterSuccessEventMessage } from '../../enum/toaster/toaster-enum';
+import { Icon } from '../../components/icon/icon';
 
 interface NewEventForm {
     eventName: FormControl<string>;
@@ -42,7 +43,7 @@ interface NewEventForm {
 @Component({
     selector: 'app-new-event',
     standalone: true,
-    imports: [Sidebar, GenericInput, GenericButton, NgClass, ReactiveFormsModule],
+    imports: [Sidebar, GenericInput, GenericButton, NgClass, ReactiveFormsModule, Icon],
     templateUrl: 'newEvent.html',
 })
 export class NewEvent implements OnInit {

@@ -12,7 +12,7 @@ import * as L from 'leaflet';
             [href]="externalUrl()"
             target="_blank"
             rel="noopener"
-            class="relative block w-full h-full rounded-md overflow-hidden bg-gray-100"
+            class="relative block w-full h-full rounded-md overflow-hidden bg-surface-muted"
             title="Abrir no Google Maps">
             <div #map class="w-full h-full pointer-events-none"></div>
         </a>

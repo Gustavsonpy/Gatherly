@@ -1,9 +1,9 @@
-<main class="flex flex-col md:flex-row min-h-dvh bg-[#F5F5F7]">
+<main class="flex flex-col md:flex-row min-h-dvh bg-surface-alt">
     <app-sidebar />
     <section id="content" class="flex flex-1 flex-col min-w-0 p-4 md:p-6">
         <div id="title-container" class="flex flex-col">
             <h2 class="font-bold">{{ isEditing() ? 'Editar evento' : 'Criar evento' }}</h2>
-            <span class="text-[12px] text-gray-400">
+            <span class="text-[12px] text-subtle">
                 @if (isEditing()) {
                     Altere os detalhes do seu evento
                 } @else {
@@ -11,7 +11,7 @@
                 }
             </span>
             @if (loadingEvent()) {
-                <span class="text-xs text-gray-400">Carregando evento...</span>
+                <span class="text-xs text-subtle">Carregando evento...</span>
             }
         </div>
 
@@ -20,7 +20,7 @@
                 id="form-inputs"
                 [formGroup]="form"
                 (ngSubmit)="submit()"
-                class="border border-primary-dark rounded-xl w-full lg:w-[70%] max-w-4xl p-4 md:p-5 bg-white">
+                class="border border-primary-dark rounded-xl w-full lg:w-[70%] max-w-4xl p-4 md:p-5 bg-surface">
 
                 <generic-input
                     id="event-name"
@@ -32,21 +32,21 @@
                     <h2>Categoria</h2>
                     <div id="categories" class="flex flex-wrap w-full gap-3 md:gap-5">
                         @if (loading()) {
-                            <span class="text-xs text-gray-400">Carregando...</span>
+                            <span class="text-xs text-subtle">Carregando...</span>
                         } @else {
                             @for (category of categories(); track category.id) {
                                 <div
                                     (click)="selectCategory(category)"
                                     [ngClass]="{
                                       'text-white bg-[#5B21B6]': categoryValue()?.id === category.id,
-                                      'text-primary-dark bg-white': categoryValue()?.id !== category.id
+                                      'text-primary-dark bg-surface': categoryValue()?.id !== category.id
                                     }"
                                     class="flex justify-center items-center text-xs border border-primary-dark
                                         rounded-sm px-2 py-1 whitespace-nowrap cursor-pointer">{{ category.name }}
                                 </div>
                             } @empty {
                                 <div id="not-found-categories" class="w-full flex justify-center items-center">
-                                    <span class="text-xs text-gray-400">Nenhuma categoria encontrada</span>
+                                    <span class="text-xs text-subtle">Nenhuma categoria encontrada</span>
                                 </div>
                             }
                         }
@@ -96,12 +96,12 @@
                     />
 
                     @if (suggestions().length) {
-                        <ul class="absolute z-10 w-full max-h-48 overflow-auto bg-white
+                        <ul class="absolute z-10 w-full max-h-48 overflow-auto bg-surface
                                    border border-primary-dark rounded-sm shadow -mt-3">
                             @for (s of suggestions(); track s.id) {
                                 <li
                                     (click)="selectPlace(s)"
-                                    class="px-2 py-1.5 text-xs cursor-pointer hover:bg-primary-light">
+                                    class="px-2 py-1.5 text-xs cursor-pointer hover:bg-hover">
                                     {{ s.label }}
                                 </li>
                             }
@@ -109,7 +109,7 @@
                     }
 
                     @if (placeSelected()) {
-                        <span class="block text-xs text-gray-400 mb-2">
+                        <span class="block text-xs text-subtle mb-2">
                             Cidade: {{ form.controls.city.value }}
                         </span>
                     } @else if (showCityInput()) {
@@ -142,7 +142,7 @@
                             border border-dashed border-primary-accent
                             rounded-md
                             cursor-pointer
-                          hover:bg-primary-lighter
+                          hover:bg-hoverer
                             transition-colors"
                     >
                         @if (imagePreview()) {
@@ -152,7 +152,7 @@
                                 class="w-full h-full object-cover"
                             />
                         } @else {
-                            <img src="icons/picture.svg" alt="Caricatura logo">
+                            <app-icon name="picture" class="w-8 h-8 text-primary-accent" />
 
                             <span class="text-xs text-primary-dark mt-2">
                                 Clique aqui para adicionar uma imagem

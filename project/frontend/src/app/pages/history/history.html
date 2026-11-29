@@ -1,13 +1,13 @@
-<main class="flex flex-col md:flex-row min-h-dvh bg-gray-50">
+<main class="flex flex-col md:flex-row min-h-dvh bg-surface-alt">
     <app-sidebar />
 
     <section class="flex-1 min-w-0 p-4 md:p-8 w-full flex flex-col gap-6">
         <header>
             <h1 class="text-xl font-semibold">Histórico</h1>
-            <p class="text-xs text-gray-500 mt-1">Relembre dos eventos que você já participou ou já organizou</p>
+            <p class="text-xs text-muted mt-1">Relembre dos eventos que você já participou ou já organizou</p>
         </header>
 
-        <div role="tablist" class="flex w-full md:w-fit max-w-full overflow-x-auto h-11 gap-6 md:gap-8 px-4 md:px-6 border border-gray-200 rounded-lg bg-white">
+        <div role="tablist" class="flex w-full md:w-fit max-w-full overflow-x-auto h-11 gap-6 md:gap-8 px-4 md:px-6 border border-line rounded-lg bg-surface">
             @for (tab of tabs; track tab.id) {
                 <button
                     type="button"
@@ -16,7 +16,7 @@
                     class="flex shrink-0 items-center gap-2 text-sm whitespace-nowrap cursor-pointer border-b-2 transition-colors"
                     [class]="tab.id === activeTab()
                         ? 'border-primary text-primary'
-                        : 'border-transparent text-gray-900 hover:text-primary'"
+                        : 'border-transparent text-fg hover:text-primary'"
                     (click)="setActiveTab(tab.id)"
                 >
                     <app-icon [name]="tab.icon" class="w-3.5 h-3.5" />
@@ -26,16 +26,16 @@
         </div>
 
         @if (loading()) {
-            <p class="text-sm text-gray-500">Carregando seu histórico...</p>
+            <p class="text-sm text-muted">Carregando seu histórico...</p>
         } @else if (failed()) {
             <p class="text-sm text-red-600">Não foi possível carregar seu histórico. Atualize a página para tentar de novo.</p>
         } @else if (groups().length === 0) {
-            <p class="text-sm text-gray-500">{{ activeTabInfo().empty }}</p>
+            <p class="text-sm text-muted">{{ activeTabInfo().empty }}</p>
         } @else {
             <div class="flex flex-col gap-8">
                 @for (group of groups(); track group.key) {
                     <section class="flex flex-col gap-3">
-                        <h2 class="text-sm font-semibold text-gray-400 first-letter:uppercase">{{ group.date | date: "MMMM 'de' y" }}</h2>
+                        <h2 class="text-sm font-semibold text-subtle first-letter:uppercase">{{ group.date | date: "MMMM 'de' y" }}</h2>
 
                         <div class="flex flex-col gap-3">
                             @for (event of group.events; track event.id) {

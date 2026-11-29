@@ -1,40 +1,40 @@
-<main class="flex min-h-dvh bg-gray-50">
+<main class="flex min-h-dvh bg-surface-alt">
     <app-sidebar />
 
     <section class="flex-1 min-w-0 p-8 w-full flex flex-col gap-6">
         <header>
             <h1 class="text-xl font-semibold">Administração</h1>
-            <p class="text-xs text-gray-500 mt-1">Analise denúncias e modere usuários, eventos e comentários</p>
+            <p class="text-xs text-muted mt-1">Analise denúncias e modere usuários, eventos e comentários</p>
         </header>
 
         <!-- ===================== RESUMO ===================== -->
         @if (stats(); as s) {
             <div id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <button type="button" (click)="setActiveTab('reports')"
-                        class="text-left p-4 bg-white border border-gray-200 rounded-lg cursor-pointer hover:border-primary">
-                    <p class="text-[11px] text-gray-500">Denúncias pendentes</p>
+                        class="text-left p-4 bg-surface border border-line rounded-lg cursor-pointer hover:border-primary">
+                    <p class="text-[11px] text-muted">Denúncias pendentes</p>
                     <p class="text-2xl font-semibold" [class.text-red-500]="s.pendingReports > 0">{{ s.pendingReports }}</p>
                 </button>
                 <button type="button" (click)="setActiveTab('users')"
-                        class="text-left p-4 bg-white border border-gray-200 rounded-lg cursor-pointer hover:border-primary">
-                    <p class="text-[11px] text-gray-500">Usuários</p>
+                        class="text-left p-4 bg-surface border border-line rounded-lg cursor-pointer hover:border-primary">
+                    <p class="text-[11px] text-muted">Usuários</p>
                     <p class="text-2xl font-semibold">{{ s.totalUsers }}</p>
                 </button>
                 <button type="button" (click)="setActiveTab('users')"
-                        class="text-left p-4 bg-white border border-gray-200 rounded-lg cursor-pointer hover:border-primary">
-                    <p class="text-[11px] text-gray-500">Usuários suspensos</p>
+                        class="text-left p-4 bg-surface border border-line rounded-lg cursor-pointer hover:border-primary">
+                    <p class="text-[11px] text-muted">Usuários suspensos</p>
                     <p class="text-2xl font-semibold">{{ s.suspendedUsers }}</p>
                 </button>
                 <button type="button" (click)="setActiveTab('events')"
-                        class="text-left p-4 bg-white border border-gray-200 rounded-lg cursor-pointer hover:border-primary">
-                    <p class="text-[11px] text-gray-500">Eventos futuros / total</p>
-                    <p class="text-2xl font-semibold">{{ s.upcomingEvents }} <span class="text-sm text-gray-400">/ {{ s.totalEvents }}</span></p>
+                        class="text-left p-4 bg-surface border border-line rounded-lg cursor-pointer hover:border-primary">
+                    <p class="text-[11px] text-muted">Eventos futuros / total</p>
+                    <p class="text-2xl font-semibold">{{ s.upcomingEvents }} <span class="text-sm text-subtle">/ {{ s.totalEvents }}</span></p>
                 </button>
             </div>
         }
 
         <!-- ===================== ABAS ===================== -->
-        <div id="tabOptions" class="flex gap-6 px-6 w-fit max-w-full overflow-x-auto h-10 border border-gray-200 rounded-lg bg-white">
+        <div id="tabOptions" class="flex gap-6 px-6 w-fit max-w-full overflow-x-auto h-10 border border-line rounded-lg bg-surface">
             @for (tab of tabs; track tab.id) {
                 <button
                     type="button"
@@ -50,9 +50,9 @@
         <div id="filters" class="flex flex-wrap items-end gap-3 text-[12px]">
             @if (activeTab() === 'reports') {
                 <label class="flex flex-col gap-1">
-                    <span class="text-gray-500">Status</span>
+                    <span class="text-muted">Status</span>
                     <select (change)="onReportStatusChange($any($event.target).value)"
-                            class="border border-primary-dark rounded-sm h-9 min-w-40 p-2 bg-white">
+                            class="border border-primary-dark rounded-sm h-9 min-w-40 p-2 bg-surface">
                         <option value="Pending" [selected]="reportStatus() === 'Pending'">Pendentes</option>
                         <option value="Resolved" [selected]="reportStatus() === 'Resolved'">Resolvidas</option>
                         <option value="Dismissed" [selected]="reportStatus() === 'Dismissed'">Descartadas</option>
@@ -60,12 +60,12 @@
                     </select>
                 </label>
             } @else {
-                <form class="flex items-center gap-2 w-full max-w-xl h-10 px-4 rounded-lg bg-white border border-gray-200"
+                <form class="flex items-center gap-2 w-full max-w-xl h-10 px-4 rounded-lg bg-surface border border-line"
                       (submit)="$event.preventDefault(); onSearch(searchInput.value)">
                     <label for="admin-search" class="sr-only">Buscar</label>
                     <input #searchInput id="admin-search" type="search" [value]="search()"
                            [placeholder]="searchPlaceholder()"
-                           class="flex-1 bg-transparent text-sm outline-none placeholder:text-gray-400">
+                           class="flex-1 bg-transparent text-sm outline-none placeholder:text-subtle">
                     <button type="submit" class="text-primary font-medium cursor-pointer">Buscar</button>
                 </form>
             }
@@ -73,7 +73,7 @@
 
         <!-- ===================== CONTEÚDO ===================== -->
         @if (loading()) {
-            <p class="text-sm text-gray-500">Carregando...</p>
+            <p class="text-sm text-muted">Carregando...</p>
         } @else if (failed()) {
             <p class="text-sm text-red-600">Não foi possível carregar os dados. Tente novamente.</p>
         } @else {
@@ -82,7 +82,7 @@
                 @case ('reports') {
                     <div id="reports" class="flex flex-col gap-3">
                         @for (r of reports(); track r.id) {
-                            <article class="flex flex-col gap-3 p-4 bg-white border border-gray-200 rounded-lg text-sm">
+                            <article class="flex flex-col gap-3 p-4 bg-surface border border-line rounded-lg text-sm">
                                 <div class="flex flex-wrap justify-between gap-2">
                                     <div class="flex flex-col gap-1">
                                         <p class="font-medium">
@@ -95,7 +95,7 @@
                                                 Denúncia do evento
                                             }
                                         </p>
-                                        <p class="text-[12px] text-gray-500">
+                                        <p class="text-[12px] text-muted">
                                             Evento: <a [routerLink]="['/events', r.eventId]" class="underline">{{ r.eventTitle }}</a>
                                             @if (r.eventCanceled) { <span class="text-red-500">(cancelado)</span> }
                                             · por {{ r.reporterName }} · {{ r.createdAt | date:'dd/MM/yyyy HH:mm' }}
@@ -104,7 +104,7 @@
                                     <span class="h-fit px-2 py-0.5 rounded-full text-[11px]"
                                           [class]="r.status === 'Pending' ? 'bg-yellow-100 text-yellow-700'
                                                  : r.status === 'Resolved' ? 'bg-green-100 text-green-700'
-                                                 : 'bg-gray-100 text-gray-600'">
+                                                 : 'bg-surface-muted text-fg-soft'">
                                         {{ reportStatusLabels[r.status] }}
                                     </span>
                                 </div>
@@ -112,7 +112,7 @@
                                 <div class="text-[12px]">
                                     <p><span class="font-medium">Motivo:</span> {{ r.reasonName }}</p>
                                     @if (r.description) {
-                                        <p class="text-gray-600 mt-1 whitespace-pre-line">{{ r.description }}</p>
+                                        <p class="text-fg-soft mt-1 whitespace-pre-line">{{ r.description }}</p>
                                     }
                                 </div>
 
@@ -149,15 +149,15 @@
                                 </div>
                             </article>
                         } @empty {
-                            <p class="text-sm text-gray-500">Nenhuma denúncia encontrada.</p>
+                            <p class="text-sm text-muted">Nenhuma denúncia encontrada.</p>
                         }
                     </div>
                 }
 
                 @case ('users') {
-                    <div id="users" class="overflow-x-auto bg-white border border-gray-200 rounded-lg">
+                    <div id="users" class="overflow-x-auto bg-surface border border-line rounded-lg">
                         <table class="w-full text-[12px]">
-                            <thead class="text-left text-gray-500 border-b border-gray-200">
+                            <thead class="text-left text-muted border-b border-line">
                                 <tr>
                                     <th class="p-3 font-medium">Usuário</th>
                                     <th class="p-3 font-medium">Cidade</th>
@@ -170,14 +170,14 @@
                             </thead>
                             <tbody>
                                 @for (u of users(); track u.id) {
-                                    <tr class="border-b border-gray-100 last:border-0">
+                                    <tr class="border-b border-line last:border-0">
                                         <td class="p-3">
                                             <div class="flex items-center gap-2">
                                                 <img [src]="u.urlPhoto ?? 'images/default_profile_pic.jpg'" alt=""
                                                      class="w-8 h-8 rounded-full object-cover">
                                                 <div class="flex flex-col">
-                                                    <span class="font-medium">{{ u.name }} @if (isSelf(u.id)) { <span class="text-gray-400">(você)</span> }</span>
-                                                    <span class="text-gray-500">{{ u.email }}</span>
+                                                    <span class="font-medium">{{ u.name }} @if (isSelf(u.id)) { <span class="text-subtle">(você)</span> }</span>
+                                                    <span class="text-muted">{{ u.email }}</span>
                                                 </div>
                                             </div>
                                         </td>
@@ -213,7 +213,7 @@
                                                             </button>
                                                         }
                                                         <button type="button" [disabled]="busyId() === u.id" (click)="setAdmin(u, !u.isAdmin)"
-                                                                class="px-2 py-1 rounded-md border border-gray-300 text-gray-700 cursor-pointer disabled:opacity-50">
+                                                                class="px-2 py-1 rounded-md border border-line-strong text-fg cursor-pointer disabled:opacity-50">
                                                             {{ u.isAdmin ? 'Remover admin' : 'Tornar admin' }}
                                                         </button>
                                                     }
@@ -222,7 +222,7 @@
                                         </td>
                                     </tr>
                                 } @empty {
-                                    <tr><td colspan="7" class="p-4 text-gray-500">Nenhum usuário encontrado.</td></tr>
+                                    <tr><td colspan="7" class="p-4 text-muted">Nenhum usuário encontrado.</td></tr>
                                 }
                             </tbody>
                         </table>
@@ -230,9 +230,9 @@
                 }
 
                 @case ('events') {
-                    <div id="events" class="overflow-x-auto bg-white border border-gray-200 rounded-lg">
+                    <div id="events" class="overflow-x-auto bg-surface border border-line rounded-lg">
                         <table class="w-full text-[12px]">
-                            <thead class="text-left text-gray-500 border-b border-gray-200">
+                            <thead class="text-left text-muted border-b border-line">
                                 <tr>
                                     <th class="p-3 font-medium">Evento</th>
                                     <th class="p-3 font-medium">Organizador</th>
@@ -245,11 +245,11 @@
                             </thead>
                             <tbody>
                                 @for (e of events(); track e.id) {
-                                    <tr class="border-b border-gray-100 last:border-0">
+                                    <tr class="border-b border-line last:border-0">
                                         <td class="p-3">
                                             <div class="flex flex-col">
                                                 <a [routerLink]="['/events', e.id]" class="font-medium hover:underline">{{ e.title }}</a>
-                                                <span class="text-gray-500">{{ e.categoryName }} · {{ e.city }}</span>
+                                                <span class="text-muted">{{ e.categoryName }} · {{ e.city }}</span>
                                             </div>
                                         </td>
                                         <td class="p-3">{{ e.organizerName }}</td>
@@ -259,7 +259,7 @@
                                         <td class="p-3">
                                             <span class="px-1.5 py-0.5 rounded-sm text-[10px]"
                                                   [class]="e.status === 'canceled' ? 'bg-red-100 text-red-600'
-                                                         : e.status === 'finished' ? 'bg-gray-100 text-gray-600'
+                                                         : e.status === 'finished' ? 'bg-surface-muted text-fg-soft'
                                                          : e.status === 'ongoing' ? 'bg-green-100 text-green-700'
                                                          : 'bg-primary/10 text-primary-accent'">
                                                 {{ eventStatusLabels[e.status] }}
@@ -275,7 +275,7 @@
                                         </td>
                                     </tr>
                                 } @empty {
-                                    <tr><td colspan="7" class="p-4 text-gray-500">Nenhum evento encontrado.</td></tr>
+                                    <tr><td colspan="7" class="p-4 text-muted">Nenhum evento encontrado.</td></tr>
                                 }
                             </tbody>
                         </table>
@@ -284,12 +284,12 @@
 
                 @case ('comments') {
                     <div id="comments" class="flex flex-col gap-2">
-                        <p class="text-[11px] text-gray-400">Mostrando os 100 comentários mais recentes.</p>
+                        <p class="text-[11px] text-subtle">Mostrando os 100 comentários mais recentes.</p>
                         @for (c of comments(); track c.id) {
-                            <article class="flex justify-between gap-4 p-3 bg-white border border-gray-200 rounded-lg text-[12px]">
+                            <article class="flex justify-between gap-4 p-3 bg-surface border border-line rounded-lg text-[12px]">
                                 <div class="flex flex-col gap-1 min-w-0">
-                                    <p class="text-gray-500">
-                                        <span class="font-medium text-black">{{ c.userName }}</span>
+                                    <p class="text-muted">
+                                        <span class="font-medium text-fg">{{ c.userName }}</span>
                                         em <a [routerLink]="['/events', c.eventId]" class="underline">{{ c.eventTitle }}</a>
                                         · {{ c.registerDate | date:'dd/MM/yyyy HH:mm' }}
                                     </p>
@@ -301,7 +301,7 @@
                                 </button>
                             </article>
                         } @empty {
-                            <p class="text-sm text-gray-500">Nenhum comentário encontrado.</p>
+                            <p class="text-sm text-muted">Nenhum comentário encontrado.</p>
                         }
                     </div>
                 }

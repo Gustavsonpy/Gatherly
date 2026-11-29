@@ -25,7 +25,7 @@ const MAX_SUGGESTIONS = 8;
                     [attr.aria-expanded]="showList()"
                     [attr.aria-controls]="listId()"
                     [attr.aria-activedescendant]="activeDescendant()"
-                    class="border border-primary-dark rounded-md p-2 text-[12px] w-full bg-white"
+                    class="border border-primary-dark rounded-md p-2 text-[12px] w-full bg-surface"
                     (focus)="ensureLoaded()"
                     (input)="onInput($event)"
                     (keydown)="onKeydown($event)"
@@ -36,21 +36,21 @@ const MAX_SUGGESTIONS = 8;
                     <ul
                         [id]="listId()"
                         role="listbox"
-                        class="absolute left-0 right-0 top-full mt-1 z-10 max-h-48 overflow-auto bg-white
+                        class="absolute left-0 right-0 top-full mt-1 z-10 max-h-48 overflow-auto bg-surface
                                border border-primary-dark rounded-sm shadow"
                     >
                         @if (loading()) {
-                            <li class="px-2 py-1.5 text-xs text-gray-400">Carregando cidades...</li>
+                            <li class="px-2 py-1.5 text-xs text-subtle">Carregando cidades...</li>
                         } @else if (suggestions().length === 0) {
-                            <li class="px-2 py-1.5 text-xs text-gray-400">Nenhuma cidade encontrada</li>
+                            <li class="px-2 py-1.5 text-xs text-subtle">Nenhuma cidade encontrada</li>
                         } @else {
                             @for (option of suggestions(); track option.label; let i = $index) {
                                 <li
                                     role="option"
                                     [id]="optionId(i)"
                                     [attr.aria-selected]="i === activeIndex()"
-                                    class="px-2 py-1.5 text-xs cursor-pointer hover:bg-primary-light"
-                                    [class.bg-primary-light]="i === activeIndex()"
+                                    class="px-2 py-1.5 text-xs cursor-pointer hover:bg-hover"
+                                    [class.bg-hover]="i === activeIndex()"
                                     (mousedown)="$event.preventDefault(); select(option)"
                                 >
                                     {{ option.label }}

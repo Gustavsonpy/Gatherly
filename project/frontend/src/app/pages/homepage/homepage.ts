@@ -6,13 +6,14 @@ import { EventService } from '../../core/event/event.service';
 import { EventModel } from '../../core/event/event.model';
 import { CategoryService } from '../../core/category/category.service';
 import { CategoryModel } from '../../core/category/CategoryModel';
+import { Icon } from '../../components/icon/icon';
 
 const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 const MONTHS_LONG = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 
 @Component({
   selector: 'app-home',
-  imports: [Sidebar, NgTemplateOutlet, RouterLink],
+  imports: [Sidebar, NgTemplateOutlet, RouterLink, Icon],
   templateUrl: './homepage.html',
 })
 export class Homepage implements OnInit {
@@ -90,7 +91,7 @@ export class Homepage implements OnInit {
 
   categoryIcon(name: string): string {
     const slug = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    return `icons/${slug}.svg`;
+    return slug;
   }
 
   day = (e: EventModel) => String(new Date(e.dateTimeStart).getDate()).padStart(2, '0');

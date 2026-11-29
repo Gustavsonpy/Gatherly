@@ -36,6 +36,21 @@ describe('GenericInput', () => {
     expect(input.type).toBe('text');
   });
 
+  it('usa fundo branco por padrão', () => {
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    expect(input.classList).toContain('bg-surface');
+    expect(input.classList).not.toContain('bg-surface-alt');
+  });
+
+  it('usa fundo cinza quando muted', () => {
+    fixture.componentRef.setInput('muted', true);
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    expect(input.classList).toContain('bg-surface-alt');
+    expect(input.classList).not.toContain('bg-surface');
+  });
+
   it('exibe o erro do backend quando o controle é inválido e tocado', () => {
     const control = new FormControl('');
     fixture.componentRef.setInput('control', control);

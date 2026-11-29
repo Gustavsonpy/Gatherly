@@ -9,7 +9,7 @@
         type="button"
         (click)="send()"
         [disabled]="commentControl.invalid || sending()"
-        class="border border-black w-10 flex justify-center items-center rounded-md cursor-pointer">
-        <img src="icons/send-sm.svg" alt="">
+        class="border border-fg w-10 flex justify-center items-center rounded-md cursor-pointer">
+        <app-icon name="send-sm" class="w-4 h-4 text-fg" />
     </button>
 </div>

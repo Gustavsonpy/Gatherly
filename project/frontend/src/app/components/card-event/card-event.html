@@ -1,4 +1,4 @@
-<main class="border border-primary rounded-xl w-75 h-75 cursor-pointer" (click)="goToEvent()">
+<main class="border border-primary rounded-xl w-75 h-75 cursor-pointer bg-surface" (click)="goToEvent()">
     <div id="top-content" class="h-[40%] overflow-hidden rounded-t-xl relative">
         <img src="{{ img() }}" alt="" class="w-full h-full object-cover">
         <div class="absolute flex flex-col justify-center items-center top-2 right-2 bg-primary-light rounded-lg shadow w-10 h-10">
@@ -11,11 +11,11 @@
         <h2>{{ title() }}</h2>
         <div id="event-info" class="items-center content-between gap-2">
             <div id="localization" class="flex items-center gap-1 min-w-0">
-                <img src="icons/localization-sm.svg" alt="Localization icon" class="shrink-0">
+                <app-icon name="localization-sm" class="w-3.5 h-3.5 text-primary-dark" />
                 <span class="text-[12px] truncate">{{ localization() }}</span>
             </div>
             <div id="time" class="flex gap-1">
-                <img src="icons/clock.svg" alt="Clock icon">
+                <app-icon name="clock" class="w-3.5 h-3.5 text-primary-dark" />
                 <span class="text-[12px]">{{ dateTimeStart() | date:'HH:mm' }} - {{ dateTimeEnd() | date:'HH:mm' }}</span>
             </div>
         </div>
