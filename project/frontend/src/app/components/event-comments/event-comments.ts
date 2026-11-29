@@ -2,6 +2,7 @@ import { Component, computed, input, output } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { CommentModel } from '../../core/comments/comment.model';
 import { CommentSender } from '../comment/comment-sender';
+import { timeAgo } from '../../core/utils/time-ago';
 
 @Component({
   selector: 'event-comments',
@@ -17,6 +18,8 @@ export class EventComments {
 
   commentCreated = output<CommentModel>();
   viewAll = output<void>();
+
+  timeAgo = timeAgo;
 
   visibleComments = computed(() => this.comments().slice(-this.limit()));
 

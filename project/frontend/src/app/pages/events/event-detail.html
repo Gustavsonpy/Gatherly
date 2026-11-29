@@ -222,13 +222,13 @@
                       </div>
                     </div>
                     <div class="flex justify-end w-full gap-3 sm:gap-10">
-                      <generic-button variant="red_white" (click)="openReportModal(p)" class="flex-1 sm:flex-none sm:w-[25%]">
+                      <generic-button variant="red_white" (clicked)="openReportModal(p)" class="flex-1 sm:flex-none sm:w-[25%]">
                           <span class="flex items-center justify-center gap-2">
                             <app-icon name="warning" class="w-3.5 h-3.5" />
                             <span>Denunciar</span>
                           </span>
                       </generic-button>
-                      <generic-button variant="secondary" (click)="openRatingModal(p)" class="flex-1 sm:flex-none sm:w-[25%]">
+                      <generic-button variant="secondary" (clicked)="openRatingModal(p)" class="flex-1 sm:flex-none sm:w-[25%]">
                           <span class="flex items-center justify-center gap-2">
                             <app-icon name="star-outline" class="w-3.5 h-3.5" />
                             <span>Avaliar</span>
@@ -272,7 +272,8 @@
           <div id="participants-card" class="flex flex-col gap-4 p-4 rounded-md bg-gray-50">
             <div class="flex justify-between items-center">
               <h2 class="text-[12px] font-bold">Participantes ({{ participantsCount() }})</h2>
-              <a href="#" class="text-[10px] text-primary-accent">Ver todos</a>
+              <button type="button" (click)="setActiveTab('participants')"
+                      class="text-[10px] text-primary-accent cursor-pointer">Ver todos</button>
             </div>
 
             <div class="flex items-center -space-x-2">
@@ -281,7 +282,7 @@
                     class="w-11 h-11 rounded-full object-cover bg-black border-2 border-gray-50">
               }
               @if (participantsCount() > 5) {
-                <div class="flex items-center justify-center w-11 h-11 rounded-full bg-primary/10 text-primary-accent text-[11px] border-2 border-gray-50">
+                <div class="flex items-center justify-center w-11 h-11 rounded-full bg-primary-light text-primary-accent text-[11px] border-2 border-gray-50">
                   +{{ participantsCount() - 5 }}
                 </div>
               }

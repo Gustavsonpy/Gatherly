@@ -37,7 +37,7 @@ namespace API.Services
                 return Result<UserRatingDTO>.Failure("Não é possível avaliar participantes de um evento cancelado.");
 
             if (ev.DateTimeEnd > DateTime.UtcNow)
-                return Result<UserRatingDTO>.Failure("Sé é possível avaliar depois que o evento terminar.");
+                return Result<UserRatingDTO>.Failure("Só é possível avaliar depois que o evento terminar.");
 
             if (!await _eventParticipantRepository.AttendedAsync(ev.Id, reporterId, ev.DateTimeStart))
                 return Result<UserRatingDTO>.Failure("Você não participou desse evento.");

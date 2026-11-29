@@ -6,6 +6,7 @@ import { AdminService } from '../../core/admin/admin.service';
 import { AdminComment, AdminEvent, AdminReport, AdminUser } from '../../core/admin/admin.model';
 import { AuthService } from '../../core/auth/auth.service';
 import { ToastService } from '../../core/toaster/toaster.service';
+import { ConfirmService } from '../../core/confirm/confirm.service';
 import { UserService } from '../../core/user/user.service';
 
 const report = (overrides: Partial<AdminReport> = {}): AdminReport => ({
@@ -72,6 +73,7 @@ describe('Admin', () => {
   let component: Admin;
   let api: Record<string, ReturnType<typeof vi.fn>>;
   let toast: { success: ReturnType<typeof vi.fn>; error: ReturnType<typeof vi.fn> };
+  let confirmService: { ask: ReturnType<typeof vi.fn> };
 
   const el = () => fixture.nativeElement as HTMLElement;
   const buttons = () => Array.from(el().querySelectorAll('button')) as HTMLButtonElement[];
@@ -97,7 +99,8 @@ describe('Admin', () => {
       deleteComment: vi.fn(() => of(undefined)),
     };
     toast = { success: vi.fn(), error: vi.fn() };
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    // Por padrão o admin confirma: a ação recebida é executada na hora
+    confirmService = { ask: vi.fn((_message: string, onConfirm: () => void) => onConfirm()) };
     vi.spyOn(console, 'log').mockImplementation(() => {});
 
     await TestBed.configureTestingModule({
@@ -106,6 +109,7 @@ describe('Admin', () => {
         provideRouter([]),
         { provide: AdminService, useValue: api },
         { provide: ToastService, useValue: toast },
+        { provide: ConfirmService, useValue: confirmService },
         // O Sidebar busca o usuário logado; aqui ele vem de um stub, sem chamar a API
         { provide: UserService, useValue: { getMe: () => of({ id: 'ME', name: 'Eu Admin', urlPhoto: null }) } },
         {
@@ -165,7 +169,7 @@ describe('Admin', () => {
   });
 
   it('não executa a ação quando o admin não confirma', () => {
-    vi.mocked(window.confirm).mockReturnValue(false);
+    confirmService.ask.mockImplementation(() => {});
     component.setSuspended('u3', 'Carlos', true);
     component.cancelEvent('e1', 'Futebol');
     component.deleteComment(comment);

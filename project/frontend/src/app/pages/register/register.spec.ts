@@ -82,6 +82,42 @@ describe('Register', () => {
     expect(c.loading()).toBe(false);
   });
 
+  it('usa os mesmos limites de tamanho do backend', () => {
+    const { name, email, password } = create().form.controls;
+
+    name.setValue('a'.repeat(150));
+    expect(name.valid).toBe(true);
+    name.setValue('a'.repeat(151));
+    expect(name.hasError('maxlength')).toBe(true);
+
+    email.setValue('a'.repeat(60) + '@' + 'b'.repeat(36) + '.com'); // 101 caracteres
+    expect(email.valid).toBe(true);
+
+    password.setValue('a'.repeat(72));
+    expect(password.valid).toBe(true);
+    password.setValue('a'.repeat(73));
+    expect(password.hasError('maxlength')).toBe(true);
+  });
+
+  it('exibe a mensagem de erro geral na tela', () => {
+    userService.create.mockReturnValue(
+      throwError(() => new HttpErrorResponse({ status: 500, error: { errors: ['Erro no servidor.'] } })),
+    );
+    const fixture = TestBed.configureTestingModule({
+      imports: [Register],
+      providers: [
+        { provide: UserService, useValue: userService },
+        { provide: Router, useValue: router },
+      ],
+    }).createComponent(Register);
+    fixture.componentInstance.form.setValue(validForm);
+
+    fixture.componentInstance.submit();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Erro no servidor.');
+  });
+
   it('o checkbox dos termos tem um label associado', () => {
     create();
     const field = document.querySelector<HTMLElement>('input[type="checkbox"]');

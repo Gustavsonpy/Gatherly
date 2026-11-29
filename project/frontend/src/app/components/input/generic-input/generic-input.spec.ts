@@ -49,4 +49,44 @@ describe('GenericInput', () => {
     expect(p.textContent?.trim()).toBe('E-mail já existe.');
     expect(p.classList.contains('invisible')).toBe(false);
   });
+
+  describe('mensagem de erro conforme o tipo do erro', () => {
+    const messageFor = (errors: Record<string, unknown>) => {
+      const control = new FormControl('');
+      control.setErrors(errors);
+      fixture.componentRef.setInput('control', control);
+      return component.errorText();
+    };
+
+    it('campo obrigatório', () => {
+      expect(messageFor({ required: true })).toBe('Campo obrigatório');
+    });
+
+    it('tamanho máximo', () => {
+      expect(messageFor({ maxlength: { requiredLength: 150, actualLength: 151 } }))
+        .toBe('Máximo de 150 caracteres');
+    });
+
+    it('tamanho mínimo', () => {
+      expect(messageFor({ minlength: { requiredLength: 6, actualLength: 3 } }))
+        .toBe('Mínimo de 6 caracteres');
+    });
+
+    it('e-mail inválido', () => {
+      expect(messageFor({ email: true })).toBe('E-mail inválido');
+    });
+
+    it('senhas diferentes', () => {
+      expect(messageFor({ mismatch: true })).toBe('As senhas precisam ser iguais');
+    });
+
+    it('o erro do backend tem prioridade', () => {
+      expect(messageFor({ backend: 'E-mail já existe.', required: true })).toBe('E-mail já existe.');
+    });
+
+    it('usa o errorMessage para erros desconhecidos', () => {
+      fixture.componentRef.setInput('errorMessage', 'Valor estranho');
+      expect(messageFor({ outroErro: true })).toBe('Valor estranho');
+    });
+  });
 });

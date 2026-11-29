@@ -2,6 +2,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Sidebar } from '../../components/sidebar/sidebar';
 import { AuthService } from '../../core/auth/auth.service';
 import { EventService } from '../../core/event/event.service';
+import { ConfirmService } from '../../core/confirm/confirm.service';
 import { EventModel } from '../../core/event/event.model';
 import { EventRow } from '../../components/event-row/event-row';
 
@@ -15,6 +16,7 @@ type TabId = 'upcoming' | 'ongoing' | 'canceled';
 export class MyEvents implements OnInit {
   private readonly eventService = inject(EventService);
   private readonly authService = inject(AuthService);
+  private readonly confirmService = inject(ConfirmService);
 
   readonly tabs: { id: TabId; label: string; icon: string; color: string }[] = [
     { id: 'upcoming', label: 'Próximos', icon: 'icons/calendar-sm.svg', color: 'text-primary' },
@@ -56,17 +58,17 @@ export class MyEvents implements OnInit {
   }
 
   cancelEvent(event: EventModel): void {
-    if (!confirm(`Cancelar "${event.title}"? Ninguém mais poderá entrar.`)) return;
+    this.confirmService.ask(`Cancelar "${event.title}"? Ninguém mais poderá entrar.`, () => {
+      this.actionError.set(null);
 
-    this.actionError.set(null);
-
-    this.eventService.cancelEvent(event.id).subscribe({
-      next: () =>
-        this.events.update((list) =>
-          list.map((e) => (e.id === event.id ? { ...e, status: 'canceled' } : e)),
-        ),
-      error: (err) =>
-        this.actionError.set(err.error?.errors?.[0] ?? 'Não foi possível cancelar o evento.'),
+      this.eventService.cancelEvent(event.id).subscribe({
+        next: () =>
+          this.events.update((list) =>
+            list.map((e) => (e.id === event.id ? { ...e, status: 'canceled' } : e)),
+          ),
+        error: (err) =>
+          this.actionError.set(err.error?.errors?.[0] ?? 'Não foi possível cancelar o evento.'),
+      });
     });
   }
 
