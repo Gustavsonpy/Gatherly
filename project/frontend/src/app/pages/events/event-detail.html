@@ -222,13 +222,13 @@
                       </div>
                     </div>
                     <div class="flex justify-end w-full gap-3 sm:gap-10">
-                      <generic-button variant="red_white" (click)="openReportModal(p)" class="flex-1 sm:flex-none sm:w-[25%]">
+                      <generic-button variant="red_white" (clicked)="openReportModal(p)" class="flex-1 sm:flex-none sm:w-[25%]">
                           <span class="flex items-center justify-center gap-2">
                             <app-icon name="warning" class="w-3.5 h-3.5" />
                             <span>Denunciar</span>
                           </span>
                       </generic-button>
-                      <generic-button variant="secondary" (click)="openRatingModal(p)" class="flex-1 sm:flex-none sm:w-[25%]">
+                      <generic-button variant="secondary" (clicked)="openRatingModal(p)" class="flex-1 sm:flex-none sm:w-[25%]">
                           <span class="flex items-center justify-center gap-2">
                             <app-icon name="star-outline" class="w-3.5 h-3.5" />
                             <span>Avaliar</span>
@@ -282,7 +282,7 @@
                     class="w-11 h-11 rounded-full object-cover bg-black border-2 border-gray-50">
               }
               @if (participantsCount() > 5) {
-                <div class="flex items-center justify-center w-11 h-11 rounded-full bg-primary/10 text-primary-accent text-[11px] border-2 border-gray-50">
+                <div class="flex items-center justify-center w-11 h-11 rounded-full bg-primary-light text-primary-accent text-[11px] border-2 border-gray-50">
                   +{{ participantsCount() - 5 }}
                 </div>
               }
