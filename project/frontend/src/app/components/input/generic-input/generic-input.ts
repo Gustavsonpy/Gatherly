@@ -43,7 +43,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
         class="text-[12px] text-red-500"
         [class.invisible]="!(control().invalid && control().touched)"
       >
-        {{ control().errors?.['backend'] ?? errorMessage() }}
+        {{ errorText() }}
       </p>
     </div>
   `
@@ -58,6 +58,19 @@ export class GenericInput {
   placeholder = input<string>("");
 
   passwordVisible = signal(false);
+
+  errorText(): string {
+    const errors = this.control().errors ?? {};
+
+    if (errors['backend']) return errors['backend'];
+    if (errors['required']) return 'Campo obrigatório';
+    if (errors['maxlength']) return `Máximo de ${errors['maxlength'].requiredLength} caracteres`;
+    if (errors['minlength']) return `Mínimo de ${errors['minlength'].requiredLength} caracteres`;
+    if (errors['email']) return 'E-mail inválido';
+    if (errors['mismatch']) return 'As senhas precisam ser iguais';
+
+    return this.errorMessage();
+  }
 
   togglePasswordVisibility(): void {
     this.passwordVisible.update(value => !value);

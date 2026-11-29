@@ -26,15 +26,15 @@ export class Register {
     readonly form = new FormGroup<RegisterForm>({
       name: new FormControl('', {
         nonNullable: true,
-        validators: [Validators.required, Validators.maxLength(100)]
+        validators: [Validators.required, Validators.maxLength(150)]
       }),
       email: new FormControl('', {
         nonNullable: true,
-        validators: [Validators.required, Validators.maxLength(100), Validators.email]
+        validators: [Validators.required, Validators.maxLength(256), Validators.email]
       }),
       password: new FormControl('', {
         nonNullable: true,
-        validators: [Validators.required, Validators.minLength(6)]
+        validators: [Validators.required, Validators.minLength(6), Validators.maxLength(72)]
       }),
       confirm_password: new FormControl('', {
         nonNullable: true,

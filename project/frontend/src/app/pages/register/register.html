@@ -13,7 +13,6 @@
                 type="text"
                 label="Nome completo"
                 [control]="form.controls.name"
-                errorMessage="Nome muito grande"
                 placeholder="Fulano da Silva Santos"
               />
             <generic-input
@@ -21,7 +20,6 @@
                 type="email"
                 label="E-mail"
                 [control]="form.controls.email"
-                errorMessage="E-mail inválido"
                 placeholder="exemplo@email.com"
               />
             <generic-input
@@ -29,7 +27,6 @@
                 type="date"
                 label="Data de nascimento"
                 [control]="form.controls.birthDate"
-                errorMessage="Insira uma data válida"
                 placeholder="dd/mm/yyyy"
             />  
             <generic-input
@@ -37,7 +34,6 @@
                 type="password"
                 label="Senha"
                 [control]="form.controls.password"
-                errorMessage="Senha inválida"
                 placeholder="Mínimo 6 caracteres"
               />
               <generic-input
@@ -45,7 +41,6 @@
                 type="password"
                 label="Confirmar senha"
                 [control]="form.controls.confirm_password"
-                errorMessage="As senhas precisam ser iguais"
                 placeholder="Mínimo 6 caracteres"
               />
           </div>
@@ -55,6 +50,10 @@
             <label for="accept-terms" class="text-sm">Li e estou de acordo com o <span class="text-primary">Termo de uso</span> e a <span class="text-primary">Política de privacidade</span></label>
           </div>
           
+          @if (errorMessage(); as msg) {
+            <span class="text-red-500 text-[12px]" role="alert">{{ msg }}</span>
+          }
+
           <generic-button type="submit" [disabled]="loading()">
             {{ loading() ? 'Cadastrando' : 'Criar conta' }}
           </generic-button>
