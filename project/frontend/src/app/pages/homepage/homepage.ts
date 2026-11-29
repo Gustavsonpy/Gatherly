@@ -51,7 +51,7 @@ export class Homepage implements OnInit {
       .filter((e) => !cat || e.categoryName === cat)
       .filter((e) => !q || `${e.title} ${e.localization}`.toLowerCase().includes(q))
       .sort((a, b) => b.participantsCount - a.participantsCount)
-      .slice(0, 8);
+      .slice(0, 6);
   });
 
   nextEvents = computed(() =>

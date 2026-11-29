@@ -15,6 +15,7 @@ import {
 } from '../../core/admin/admin.model';
 import { AuthService } from '../../core/auth/auth.service';
 import { ToastService } from '../../core/toaster/toaster.service';
+import { ConfirmService } from '../../core/confirm/confirm.service';
 
 export type AdminTab = 'reports' | 'users' | 'events' | 'comments';
 
@@ -27,6 +28,7 @@ export class Admin implements OnInit {
   private readonly adminService = inject(AdminService);
   private readonly authService = inject(AuthService);
   private readonly toast = inject(ToastService);
+  private readonly confirmService = inject(ConfirmService);
 
   readonly tabs: { id: AdminTab; label: string }[] = [
     { id: 'reports', label: 'Denúncias' },
@@ -153,12 +155,12 @@ export class Admin implements OnInit {
     const question = suspended
       ? `Suspender ${userName}? A pessoa perde o acesso imediatamente.`
       : `Reativar ${userName}?`;
-    if (!confirm(question)) return;
-
-    this.run(
-      userId,
-      this.adminService.setSuspended(userId, suspended),
-      suspended ? `${userName} foi suspenso(a).` : `${userName} foi reativado(a).`,
+    this.confirmService.ask(question, () =>
+      this.run(
+        userId,
+        this.adminService.setSuspended(userId, suspended),
+        suspended ? `${userName} foi suspenso(a).` : `${userName} foi reativado(a).`,
+      ),
     );
   }
 
@@ -166,23 +168,25 @@ export class Admin implements OnInit {
     const question = isAdmin
       ? `Tornar ${user.name} administrador(a)?`
       : `Remover o acesso de administrador de ${user.name}?`;
-    if (!confirm(question)) return;
-
-    this.run(
-      user.id,
-      this.adminService.setAdmin(user.id, isAdmin),
-      isAdmin ? `${user.name} agora é administrador(a).` : `${user.name} não é mais administrador(a).`,
+    this.confirmService.ask(question, () =>
+      this.run(
+        user.id,
+        this.adminService.setAdmin(user.id, isAdmin),
+        isAdmin ? `${user.name} agora é administrador(a).` : `${user.name} não é mais administrador(a).`,
+      ),
     );
   }
 
   cancelEvent(eventId: string, title: string, busyKey = eventId): void {
-    if (!confirm(`Cancelar o evento "${title}"? Ninguém mais poderá participar.`)) return;
-    this.run(busyKey, this.adminService.cancelEvent(eventId), `Evento "${title}" cancelado.`);
+    this.confirmService.ask(`Cancelar o evento "${title}"? Ninguém mais poderá participar.`, () =>
+      this.run(busyKey, this.adminService.cancelEvent(eventId), `Evento "${title}" cancelado.`),
+    );
   }
 
   deleteComment(comment: AdminComment): void {
-    if (!confirm(`Excluir o comentário de ${comment.userName}? Essa ação não pode ser desfeita.`)) return;
-    this.run(comment.id, this.adminService.deleteComment(comment.id), 'Comentário excluído.');
+    this.confirmService.ask(`Excluir o comentário de ${comment.userName}? Essa ação não pode ser desfeita.`, () =>
+      this.run(comment.id, this.adminService.deleteComment(comment.id), 'Comentário excluído.'),
+    );
   }
 
   private run(id: string, action: Observable<void>, successMessage: string): void {

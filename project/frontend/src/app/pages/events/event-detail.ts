@@ -17,6 +17,7 @@ import { RatingUserModal } from '../../components/user-rating-modal/user-rating-
 import { MiniMap } from '../../components/mini-map/mini-map';
 import { EventComments } from '../../components/event-comments/event-comments';
 import { ToastService, ToastType } from '../../core/toaster/toaster.service';
+import { ConfirmService } from '../../core/confirm/confirm.service';
 import { ToasterSuccessEventMessage } from '../../enum/toaster/toaster-enum'; 
 
 type TabId = 'about' | 'participants' | 'chat';
@@ -45,6 +46,7 @@ export class EventDetail implements OnInit {
   private commentService = inject(CommentService);
   private authService = inject(AuthService);
   private toastService = inject(ToastService);
+  private confirmService = inject(ConfirmService);
 
   readonly tabs: { id: TabId; label: string; icon: string; empty: string }[] = [
     {
@@ -214,22 +216,22 @@ export class EventDetail implements OnInit {
     const ev = this.event();
     if (!ev || this.deleting()) return;
 
-    const confirmed = window.confirm(
+    this.confirmService.ask(
       `Tem certeza que deseja excluir o evento "${ev.title}"? Essa ação não pode ser desfeita.`,
+      () => {
+        this.actionError.set(null);
+        this.deleting.set(true);
+
+        this.eventService
+          .deleteEvent(ev.id)
+          .pipe(finalize(() => this.deleting.set(false)))
+          .subscribe({
+            next: () => this.router.navigate(['/my-events']),
+            error: (err) =>
+              this.actionError.set(getErrorMessage(err, 'Não foi possível excluir o evento.')),
+          });
+      },
     );
-    if (!confirmed) return;
-
-    this.actionError.set(null);
-    this.deleting.set(true);
-
-    this.eventService
-      .deleteEvent(ev.id)
-      .pipe(finalize(() => this.deleting.set(false)))
-      .subscribe({
-        next: () => this.router.navigate(['/my-events']),
-        error: (err) =>
-          this.actionError.set(getErrorMessage(err, 'Não foi possível excluir o evento.')),
-      });
   }
 
   openRatingModal(user: ParticipantModel): void {
