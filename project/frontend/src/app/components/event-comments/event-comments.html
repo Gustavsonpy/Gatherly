@@ -23,7 +23,7 @@
             </span>
             <span class="text-gray-400">{{ comment.text }}</span>
           </div>
-          <span class="text-[10px] text-gray-400">{{ comment.registerDate | date:'HH:mm' }}</span>
+          <span class="text-[10px] text-gray-400" [title]="comment.registerDate | date:'dd/MM/yyyy HH:mm'">{{ timeAgo(comment.registerDate) }}</span>
         </div>
         <hr class="border-gray-200">
       } @empty {

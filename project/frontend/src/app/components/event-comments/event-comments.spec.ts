@@ -32,6 +32,15 @@ describe('EventComments', () => {
     expect(c.isHost(comment('2', 'xyz'))).toBe(false);
   });
 
+  it('mostra há quanto tempo o comentário foi feito', () => {
+    const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+    const comments = [{ ...comment('1', 'u'), registerDate: twoHoursAgo }];
+
+    const fixture = create({ comments });
+
+    expect(fixture.nativeElement.textContent).toContain('há 2 h');
+  });
+
   it('emite viewAll ao clicar em "ver todos" no modo compacto', () => {
     const fixture = create({ comments: [], compact: true });
     const viewAll = vi.fn();
