@@ -89,7 +89,7 @@
                                             @if (r.reportedUserId) {
                                                 Denúncia contra <span class="text-primary">{{ r.reportedUserName }}</span>
                                                 @if (r.reportedUserSuspended) {
-                                                    <span class="ml-1 px-1.5 py-0.5 rounded-sm bg-red-100 text-red-600 text-[10px]">Suspenso</span>
+                                                    <span class="ml-1 px-1.5 py-0.5 rounded-sm bg-red-100 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[10px]">Suspenso</span>
                                                 }
                                             } @else {
                                                 Denúncia do evento
@@ -102,8 +102,8 @@
                                         </p>
                                     </div>
                                     <span class="h-fit px-2 py-0.5 rounded-full text-[11px]"
-                                          [class]="r.status === 'Pending' ? 'bg-yellow-100 text-yellow-700'
-                                                 : r.status === 'Resolved' ? 'bg-green-100 text-green-700'
+                                          [class]="r.status === 'Pending' ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-500/15 dark:text-yellow-400'
+                                                 : r.status === 'Resolved' ? 'bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-400'
                                                  : 'bg-surface-muted text-fg-soft'">
                                         {{ reportStatusLabels[r.status] }}
                                     </span>
@@ -191,9 +191,9 @@
                                                     <span class="px-1.5 py-0.5 rounded-sm bg-primary/10 text-primary-accent text-[10px]">Admin</span>
                                                 }
                                                 @if (u.isSuspended) {
-                                                    <span class="px-1.5 py-0.5 rounded-sm bg-red-100 text-red-600 text-[10px]">Suspenso</span>
+                                                    <span class="px-1.5 py-0.5 rounded-sm bg-red-100 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[10px]">Suspenso</span>
                                                 } @else {
-                                                    <span class="px-1.5 py-0.5 rounded-sm bg-green-100 text-green-700 text-[10px]">Ativo</span>
+                                                    <span class="px-1.5 py-0.5 rounded-sm bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-400 text-[10px]">Ativo</span>
                                                 }
                                             </div>
                                         </td>
@@ -258,9 +258,9 @@
                                         <td class="p-3 text-center" [class.text-red-500]="e.reportsCount > 0">{{ e.reportsCount }}</td>
                                         <td class="p-3">
                                             <span class="px-1.5 py-0.5 rounded-sm text-[10px]"
-                                                  [class]="e.status === 'canceled' ? 'bg-red-100 text-red-600'
+                                                  [class]="e.status === 'canceled' ? 'bg-red-100 text-red-600 dark:bg-red-500/15 dark:text-red-400'
                                                          : e.status === 'finished' ? 'bg-surface-muted text-fg-soft'
-                                                         : e.status === 'ongoing' ? 'bg-green-100 text-green-700'
+                                                         : e.status === 'ongoing' ? 'bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-400'
                                                          : 'bg-primary/10 text-primary-accent'">
                                                 {{ eventStatusLabels[e.status] }}
                                             </span>

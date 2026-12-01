@@ -52,19 +52,19 @@
 
     <div id="button-section" class="flex flex-row sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
         @if (event().status === 'canceled') {
-            <span class="bg-red-100 p-1 rounded-lg w-max">
-                <p class="text-[12px] text-red-700 font-bold">Cancelado</p>
+            <span class="bg-red-100 dark:bg-red-500/15 p-1 rounded-lg w-max">
+                <p class="text-[12px] text-red-700 dark:text-red-400 font-bold">Cancelado</p>
             </span>
         } @else if (event().status === 'done') {
-            <span class="inline-flex items-center gap-1 bg-green-100 p-1 rounded-lg w-max">
-                <svg class="w-3 h-3 text-green-700" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <span class="inline-flex items-center gap-1 bg-green-100 dark:bg-green-500/15 p-1 rounded-lg w-max">
+                <svg class="w-3 h-3 text-green-700 dark:text-green-400" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M2.5 6.5l2.2 2.2L9.5 3.5" />
                 </svg>
-                <p class="text-[12px] text-green-700 font-bold">Concluído</p>
+                <p class="text-[12px] text-green-700 dark:text-green-400 font-bold">Concluído</p>
             </span>
         } @else {
-            <span class="bg-green-100 p-1 rounded-lg w-max">
-                <p class="text-[12px] text-green-700 font-bold">
+            <span class="bg-green-100 dark:bg-green-500/15 p-1 rounded-lg w-max">
+                <p class="text-[12px] text-green-700 dark:text-green-400 font-bold">
                     {{ participants().length }} / {{ event().maxCapacity }} vagas
                 </p>
             </span>
