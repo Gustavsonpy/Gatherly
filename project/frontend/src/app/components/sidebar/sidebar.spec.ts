@@ -57,6 +57,14 @@ describe('Sidebar', () => {
     expect(fixture.componentInstance.userPhoto()).toBe('http://localhost/uploads/users/foto.jpg');
   });
 
+  it('usuário sem foto mostra a foto padrão', async () => {
+    const fixture = await create(() => of({ ...me, urlPhoto: null }));
+    fixture.detectChanges();
+
+    const img: HTMLImageElement = fixture.nativeElement.querySelector('#user-info img');
+    expect(img.getAttribute('src')).toBe('images/default_profile_pic.jpg');
+  });
+
   it('quando a API falha, usa o nome do token', async () => {
     const fixture = await create(() => throwError(() => new Error('401')));
 
