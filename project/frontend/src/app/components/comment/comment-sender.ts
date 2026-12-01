@@ -2,10 +2,11 @@ import { Component, inject, input, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommentService } from '../../core/comments/comment.service';
 import { CommentModel } from '../../core/comments/comment.model';
+import { Icon } from '../icon/icon';
 
 @Component({
   selector: 'commentSender',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Icon],
   templateUrl: './comment-sender.html',
   styleUrl: './comment-sender.css',
 })

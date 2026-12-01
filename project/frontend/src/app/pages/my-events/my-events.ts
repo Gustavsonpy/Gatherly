@@ -5,12 +5,13 @@ import { EventService } from '../../core/event/event.service';
 import { ConfirmService } from '../../core/confirm/confirm.service';
 import { EventModel } from '../../core/event/event.model';
 import { EventRow } from '../../components/event-row/event-row';
+import { Icon } from '../../components/icon/icon';
 
 type TabId = 'upcoming' | 'ongoing' | 'canceled';
 
 @Component({
   selector: 'app-my-events',
-  imports: [Sidebar, EventRow],
+  imports: [Sidebar, EventRow, Icon],
   templateUrl: './my-events.html',
 })
 export class MyEvents implements OnInit {
@@ -19,9 +20,9 @@ export class MyEvents implements OnInit {
   private readonly confirmService = inject(ConfirmService);
 
   readonly tabs: { id: TabId; label: string; icon: string; color: string }[] = [
-    { id: 'upcoming', label: 'Próximos', icon: 'icons/calendar-sm.svg', color: 'text-primary' },
-    { id: 'ongoing', label: 'Em andamento', icon: 'icons/in_progress-sm.svg', color: 'text-green-600' },
-    { id: 'canceled', label: 'Cancelado', icon: 'icons/canceled-sm.svg', color: 'text-red-500' },
+    { id: 'upcoming', label: 'Próximos', icon: 'calendar-sm', color: 'text-primary' },
+    { id: 'ongoing', label: 'Em andamento', icon: 'in_progress-sm', color: 'text-green-600' },
+    { id: 'canceled', label: 'Cancelado', icon: 'canceled-sm', color: 'text-red-500' },
   ];
 
   activeTab = signal<TabId>('upcoming');

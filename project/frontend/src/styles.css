@@ -2,6 +2,9 @@
 
 @import 'tailwindcss';
 
+/* dark: só vale quando o <html> tem a classe "dark" (colocada pelo ThemeService) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-primary: #7C3AED;        /* roxo principal */
   --color-primary-dark: #5B21B6;   /* bordas, textos, títulos */
@@ -9,6 +12,45 @@
   --color-primary-light: #EDE9FE;  /* fundos claros */
   --color-primary-lighter: #DDD6FE;/* hover de fundos claros */
   --color-primary-accent: #8B5CF6; /* destaque (borda do upload) */
+
+  --color-surface: #ffffff;        /* bg-white */
+  --color-surface-alt: #f9fafb;    /* bg-gray-50 (fundo das páginas) */
+  --color-surface-muted: #f3f4f6;  /* bg-gray-100 */
+  --color-fg: #111827;             /* texto principal (text-black, text-gray-900/700) */
+  --color-fg-soft: #4b5563;        /* text-gray-600 */
+  --color-muted: #6b7280;          /* text-gray-500 */
+  --color-subtle: #9ca3af;         /* text-gray-400 */
+  --color-line: #e5e7eb;           /* border-gray-200 */
+  --color-line-strong: #d1d5db;    /* border-gray-300 */
+  --color-hover: #EDE9FE;          /* fundo de hover (no claro, igual ao primary-light) */
+}
+
+/* modo escuro: os nomes continuam os mesmos, só os valores mudam */
+.dark {
+  color-scheme: dark; /* inputs, scrollbars e date pickers nativos no tema escuro */
+
+  /* roxo só como toque: fundos quase cinza, com leve tom de roxo */
+  --color-primary-dark: #A78BFA;
+  --color-primary-light: #241F2E;
+  --color-primary-lighter: #322A40;
+
+  /* cinzas neutros (escala neutral do Tailwind, sem tom azulado) */
+  --color-surface: #1f1f1f;
+  --color-surface-alt: #0a0a0a;
+  --color-surface-muted: #2a2a2a;
+  --color-fg: #fafafa;
+  --color-fg-soft: #d4d4d4;
+  --color-muted: #a3a3a3;
+  --color-subtle: #8f8f8f;
+  --color-line: #333333;
+  --color-line-strong: #454545;
+  --color-hover: #2e2e2e;
+}
+
+/* cor padrão do texto e do fundo, para elementos sem classe de cor */
+body {
+  color: var(--color-fg);
+  background-color: var(--color-surface-alt);
 }
 
 input[type="date"] {

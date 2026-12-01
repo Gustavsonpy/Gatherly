@@ -1,6 +1,6 @@
 @if (reportedUser() || reportedEvent()) {
     <main class="flex min-h-dvh top-0 left-0 right-0 bottom-0 z-50 fixed bg-black/50 items-center justify-center p-5">
-        <div id="modal-container" class="flex flex-col border border-[#9A9AAB] rounded-md w-[700px] bg-white p-6 gap-5">
+        <div id="modal-container" class="flex flex-col border border-line-strong rounded-md w-[700px] bg-surface p-6 gap-5">
 
             @if (reportedUser(); as user) {
                 <div id="user-details" class="flex items-center gap-5">
@@ -10,7 +10,7 @@
                     </div>
 
                     <div id="text-user-container" class="flex flex-col">
-                        <span class="text-[12px] text-[#9A9AAB]">Usuário denunciado</span>
+                        <span class="text-[12px] text-subtle">Usuário denunciado</span>
                         <span>{{ user.name }}</span>
                     </div>
                 </div>
@@ -22,9 +22,9 @@
                     </div>
 
                     <div id="text-event-container" class="flex flex-col">
-                        <span class="text-[12px] text-[#9A9AAB]">Evento denunciado</span>
+                        <span class="text-[12px] text-subtle">Evento denunciado</span>
                         <span>{{ ev.title }}</span>
-                        <span class="text-[12px] text-[#9A9AAB]">Organizado por {{ ev.creatorName }}</span>
+                        <span class="text-[12px] text-subtle">Organizado por {{ ev.creatorName }}</span>
                     </div>
                 </div>
             }
@@ -32,7 +32,7 @@
             <div id="report-details" class="flex flex-col gap-5">
                 <div id="report-detail-header" class="flex flex-col">
                     <h2 class="text-md font-semibold">Qual o motivo da denúncia?</h2>
-                    <p class="text-xs text-gray-500 mt-1">Selecione a opção que melhor descreve o problema</p>
+                    <p class="text-xs text-muted mt-1">Selecione a opção que melhor descreve o problema</p>
                 </div>
 
                 <div id="reports" class="flex flex-col gap-3">
@@ -43,7 +43,7 @@
                             [attr.aria-pressed]="selectedReason()?.id === reason.id"
                             [ngClass]="{
                                 'bg-primary-lighter border-primary-accent' : selectedReason()?.id === reason.id,
-                                'bg-white border-black' : selectedReason()?.id !== reason.id
+                                'bg-surface border-fg' : selectedReason()?.id !== reason.id
                             }"
                             class="flex border rounded-md items-center gap-5 p-2 cursor-pointer" (click)="activateReason(reason)"
                         >
@@ -60,7 +60,7 @@
                 <div id="description-container" class="flex flex-col h-[15%]">
                     <label for="description">Descreva o que aconteceu
                         @if (isDescriptionOptional()) {
-                            <span class="text-gray-400">(opcional)</span>
+                            <span class="text-subtle">(opcional)</span>
                         }@else {
                             <span class="text-red-500">(obrigatório)</span>
                         }

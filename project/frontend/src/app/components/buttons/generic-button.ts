@@ -25,8 +25,8 @@ export class GenericButton {
 
   private readonly variants = {
     primary: 'bg-primary border-primary text-white hover:bg-primary-hover',
-    secondary: 'bg-white border-primary-dark text-primary-dark hover:bg-primary-light',
-    red_white: 'bg-white border-red-500 text-red-500 hover:bg-red-100',
+    secondary: 'bg-surface border-primary-dark text-primary-dark hover:bg-hover',
+    red_white: 'bg-surface border-red-500 text-red-500 hover:bg-red-100 dark:hover:bg-red-500/15',
   };
 
   classes = computed(() => `${this.base} ${this.variants[this.variant()]}`);

@@ -28,4 +28,11 @@ describe('Homepage', () => {
 
     expect(navigate).toHaveBeenCalledWith(['/events', 'e1']);
   });
+
+  it('categoryIcon devolve o nome do ícone da categoria (sem acento e minúsculo)', () => {
+    const c = create();
+
+    expect(c.categoryIcon('Música')).toBe('musica');
+    expect(c.categoryIcon('Tecnologia')).toBe('tecnologia');
+  });
 });

@@ -1,6 +1,6 @@
 button{
-    background-color: #EDE9FE;
-    color: #7C3AED;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
     border: 0px;
     border-radius: 10px;
     height: 15%;

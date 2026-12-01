@@ -116,4 +116,8 @@ describe('MyEvents', () => {
 
     expect(c.actionError()).toBe('Não foi possível cancelar o evento.');
   });
+
+  it('as abas usam o nome do ícone do app-icon', () => {
+    expect(create().componentInstance.tabs.map((t) => t.icon)).toEqual(['calendar-sm', 'in_progress-sm', 'canceled-sm']);
+  });
 });

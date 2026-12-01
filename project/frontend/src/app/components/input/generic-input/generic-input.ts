@@ -1,11 +1,12 @@
 
 import { Component, input, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { Icon } from '../../icon/icon';
 
 @Component({
   selector: 'generic-input',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Icon],
   template: `
     <div class="flex flex-col">
       <label [for]="id()">{{ label() }}</label>
@@ -19,7 +20,8 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
           [placeholder]="placeholder()"
           [class.date-input]="type() === 'date'"
           [class.pr-16]="type() === 'password'"
-          class="border border-primary-dark rounded-md p-2 text-[12px] w-full bg-white"
+          [class]="muted() ? 'bg-surface-alt dark:bg-surface-muted' : 'bg-surface'"
+          class="border border-primary-dark rounded-md p-2 text-[12px] w-full"
         />
 
         @if (type() === 'password') {
@@ -30,10 +32,9 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
             [attr.aria-pressed]="passwordVisible()"
             class="absolute right-2 top-1/2 -translate-y-1/2 text-[12px] text-primary-dark cursor-pointer"
           >
-            <img
-              [src]="passwordVisible() ? '/icons/eye-off.svg' : '/icons/eye.svg'"
-              alt=""
-              class="w-4 h-4"
+            <app-icon
+              [name]="passwordVisible() ? 'eye-off' : 'eye'"
+              class="w-4 h-4 text-fg"
             />
           </button>
         }
@@ -56,6 +57,7 @@ export class GenericInput {
   type = input<'text' | 'email' | 'password' | 'date' | 'time' | 'number'>('text');
   autoComplete = input<string>('off');
   placeholder = input<string>("");
+  muted = input<boolean>(false);
 
   passwordVisible = signal(false);
 

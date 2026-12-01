@@ -10,8 +10,10 @@ import { AuthService } from "../../core/auth/auth.service";
 import { Router } from "@angular/router";
 import { ToastService } from "../../core/toaster/toaster.service";
 import { ToasterSuccessSettingsMessage } from "../../enum/toaster/toaster-enum";
+import { ThemeService } from "../../core/theme/theme.service";
+import { Icon } from "../../components/icon/icon";
 
-type TabId = 'account';
+type TabId = 'account' | 'appearance';
 
 interface UserForm {
     completeName: FormControl<string>;
@@ -23,7 +25,7 @@ interface UserForm {
 
 @Component({
     selector: 'settings',
-    imports: [Sidebar, GenericInput, CityAutocomplete, ReactiveFormsModule, GenericButton],
+    imports: [Sidebar, GenericInput, CityAutocomplete, ReactiveFormsModule, GenericButton, Icon],
     templateUrl: './settings.html',
 })
 export class Settings implements OnInit {
@@ -31,9 +33,11 @@ export class Settings implements OnInit {
     private readonly authService = inject(AuthService);
     private readonly router = inject(Router);
     private readonly toastService = inject(ToastService);
+    readonly theme = inject(ThemeService);
 
     readonly tabs: { id: TabId; label: string; icon: string; color: string }[] = [
-        { id: 'account', label: 'Conta', icon: 'icons/user.svg', color: 'text-primary' },
+        { id: 'account', label: 'Conta', icon: 'user', color: 'text-primary' },
+        { id: 'appearance', label: 'Aparência', icon: 'lua', color: 'text-primary' },
     ];
 
     readonly form = new FormGroup<UserForm>({
@@ -67,6 +71,10 @@ export class Settings implements OnInit {
 
     setActiveTab(value: TabId): void {
         this.activeTab.set(value);
+    }
+
+    toggleTheme(): void {
+        this.theme.toggle();
     }
 
     loadUserDetails(): void {

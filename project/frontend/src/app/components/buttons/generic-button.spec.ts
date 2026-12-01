@@ -11,7 +11,7 @@ describe('GenericButton', () => {
 
   it('aplica as classes da variante escolhida', () => {
     expect(create().componentInstance.classes()).toContain('bg-primary');
-    expect(create({ variant: 'secondary' }).componentInstance.classes()).toContain('bg-white');
+    expect(create({ variant: 'secondary' }).componentInstance.classes()).toContain('bg-surface');
     expect(create({ variant: 'red_white' }).componentInstance.classes()).toContain('text-red-500');
   });
 

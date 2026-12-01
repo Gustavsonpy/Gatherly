@@ -1,6 +1,6 @@
 @if (ratedUser()){
     <main class="flex min-h-dvh top-0 left-0 right-0 bottom-0 z-50 fixed bg-black/50 items-center justify-center p-5">
-    <div id="modal-container" class="flex flex-col border border-[#9A9AAB] rounded-md w-[700px] bg-white p-6 gap-5">
+    <div id="modal-container" class="flex flex-col border border-line-strong rounded-md w-[700px] bg-surface p-6 gap-5">
 
         <div id="user-details" class="flex items-center gap-5">
             <div id="user-image" class="flex w-30 h-30">
@@ -9,7 +9,7 @@
             </div>
 
             <div id="text-user-container" class="flex flex-col">
-                <span class="text-[12px] text-[#9A9AAB]">Usário avaliado</span>
+                <span class="text-[12px] text-subtle">Usário avaliado</span>
                 <span>{{ ratedUser().name }}</span>
             </div>
         </div>
@@ -18,9 +18,9 @@
             <app-icon name="calendar-sm" class="w-5 h-5"/>
 
             <div id="event-info" class="flex flex-col text-[12px]">
-                <span class="flex text-gray-500 gap-x-1">Evento: <p class="text-primary">{{ event().title }}</p></span>
-                <span class="flex text-gray-500 gap-x-1"><p>{{ event().dateTimeStart | date: 'dd/MM/yyyy' : 'pt' | titlecase }}</p></span>
-                <span class="flex text-gray-500 gap-x-1"><p>{{ event().localization }}</p></span>
+                <span class="flex text-muted gap-x-1">Evento: <p class="text-primary">{{ event().title }}</p></span>
+                <span class="flex text-muted gap-x-1"><p>{{ event().dateTimeStart | date: 'dd/MM/yyyy' : 'pt' | titlecase }}</p></span>
+                <span class="flex text-muted gap-x-1"><p>{{ event().localization }}</p></span>
             </div>
         </div>
 
@@ -41,7 +41,7 @@
         </div>
 
         <div id="description-container" class="flex flex-col h-[15%]">
-            <label for="description">Descreva sobre a sua experiência <span class="text-gray-400">(opcional)</span></label>
+            <label for="description">Descreva sobre a sua experiência <span class="text-subtle">(opcional)</span></label>
             <textarea
                 name="description"
                 id="description"
