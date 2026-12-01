@@ -3,10 +3,11 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { GenericButton } from '../buttons/generic-button';
 import { AuthService } from '../../core/auth/auth.service';
 import { UserService } from '../../core/user/user.service';
+import { NotificationBell } from '../notification-bell/notification-bell';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [GenericButton, RouterLink, RouterLinkActive],
+  imports: [GenericButton, RouterLink, RouterLinkActive, NotificationBell],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css',
   host: {

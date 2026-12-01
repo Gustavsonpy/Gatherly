@@ -23,7 +23,7 @@
     A partir de md: volta a ser a sidebar fixa ao lado do conteúdo.
 -->
 <aside class="fixed inset-y-0 left-0 z-50 flex flex-col justify-between items-center w-64 py-4 bg-white border-r border-gray-200
-              transition-transform duration-200 md:sticky md:top-0 md:h-dvh md:translate-x-0 md:z-auto"
+              transition-transform duration-200 md:sticky md:top-0 md:h-dvh md:translate-x-0 md:z-40"
        [class.-translate-x-full]="!menuOpen()">
     <section class="flex items-center">
         <img src="images/logos/logo_gatherly.png" class="w-15 h-15" alt="Logo Gatherly">
@@ -67,12 +67,11 @@
             <div class="flex items-center gap-3">
                 <img src="{{ userPhoto() }}" alt="user photo"
                     class="w-11 h-11 rounded-full object-cover bg-black border-2 border-gray-50">
-                <p>{{ usernamee() }}</p>    
+                <p>{{ usernamee() }}</p>
             </div>
         </div>
-        <div id="view-mode" class="flex items-center justify-center gap-3">
-            <img src="icons/lua.svg" alt="modo escuro icon">
-            <span>Modo escuro</span>
+        <div id="notifications" class="flex items-center justify-center gap-3">
+            <app-notification-bell />
         </div>
     </section>
 </aside>

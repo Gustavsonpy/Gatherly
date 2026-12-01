@@ -14,6 +14,7 @@ using API.Interfaces.Participant;
 using API.Interfaces.Report;
 using API.Interfaces.Rate;
 using API.Interfaces.Admin;
+using API.Interfaces.Notification;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 
@@ -116,6 +117,9 @@ builder.Services.AddScoped<IUserRatingService, UserRatingService>();
 
 builder.Services.AddScoped<IAdminRepository, AdminRepository>();
 builder.Services.AddScoped<IAdminService, AdminService>();
+
+builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+builder.Services.AddScoped<INotificationService, NotificationService>();
 
 builder.Services.AddAuthentication(options =>
     {

@@ -2,6 +2,7 @@ using API.DTO.Event;
 using API.Interfaces;
 using API.Interfaces.Category;
 using API.Interfaces.Event;
+using API.Interfaces.Notification;
 using API.Interfaces.Participant;
 using API.Models;
 using API.Services;
@@ -29,13 +30,14 @@ public class EventServiceTests
     private readonly Mock<IEventParticipantRepository> _participants = new();
     private readonly Mock<ICurrentUserService> _currentUser = new();
     private readonly Mock<ICategoryRepository> _categories = new();
+    private readonly Mock<INotificationService> _notifications = new();
     private readonly Guid _userId = Guid.NewGuid();
     private readonly Guid _categoryId = Guid.NewGuid();
 
     private EventService CreateService(Guid? currentUserId = null)
     {
         _currentUser.SetupGet(c => c.UserId).Returns(currentUserId ?? _userId);
-        return new EventService(_events.Object, _users.Object, _participants.Object, _currentUser.Object, _categories.Object);
+        return new EventService(_events.Object, _users.Object, _participants.Object, _currentUser.Object, _categories.Object, _notifications.Object);
     }
 
     private CreateEventDTO ValidCreateDto() => new()
@@ -482,11 +484,83 @@ public class EventServiceTests
     {
         var ev = FutureEvent(_userId);
         _events.Setup(r => r.GetByIdAsync(ev.Id)).ReturnsAsync(ev);
+        _participants.Setup(r => r.GetParticipantsByEventAsync(ev.Id)).ReturnsAsync(new List<ParticipantDTO>());
 
         var result = await CreateService().CancelAsync(ev.Id);
 
         Assert.True(result.IsSuccess);
         Assert.NotNull(ev.CanceledAt);
         _events.Verify(r => r.UpdateAsync(ev), Times.Once);
+    }
+
+    // ---------- Notificações (RF15 / RN12) ----------
+
+    [Fact]
+    public async Task JoinAsync_Sucesso_NaoNotifica()
+    {
+        var ev = FutureEvent();
+        _events.Setup(r => r.GetByIdAsync(ev.Id)).ReturnsAsync(ev);
+        _participants.Setup(r => r.JoinAsync(ev.Id, _userId)).ReturnsAsync(JoinEventStatus.Joined);
+
+        await CreateService().JoinAsync(ev.Id);
+
+        _notifications.Verify(n => n.NotifyAsync(It.IsAny<List<Guid>>(), It.IsAny<Guid>(), It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task CancelAsync_Valido_NotificaParticipantesMenosOOrganizador()
+    {
+        var ev = FutureEvent(_userId);
+        var participant = Guid.NewGuid();
+        _events.Setup(r => r.GetByIdAsync(ev.Id)).ReturnsAsync(ev);
+        _participants.Setup(r => r.GetParticipantsByEventAsync(ev.Id)).ReturnsAsync(new List<ParticipantDTO>
+        {
+            new() { Id = _userId, Name = "Organizador" },
+            new() { Id = participant, Name = "Ana" }
+        });
+
+        await CreateService().CancelAsync(ev.Id);
+
+        _notifications.Verify(n => n.NotifyAsync(
+            new List<Guid> { participant }, ev.Id, "O evento \"Futebol\" foi cancelado pelo organizador."), Times.Once);
+    }
+
+    [Fact]
+    public async Task CancelAsync_Falha_NaoNotifica()
+    {
+        var ev = FutureEvent();
+        _events.Setup(r => r.GetByIdAsync(ev.Id)).ReturnsAsync(ev);
+
+        await CreateService().CancelAsync(ev.Id);
+
+        _notifications.Verify(n => n.NotifyAsync(It.IsAny<List<Guid>>(), It.IsAny<Guid>(), It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateAsync_Valido_SalvaENotificaParticipantesMenosOOrganizador()
+    {
+        var ev = FutureEvent(_userId);
+        var participant = Guid.NewGuid();
+        _events.Setup(r => r.GetByIdAsync(ev.Id)).ReturnsAsync(ev);
+        _participants.Setup(r => r.GetParticipantsByEventAsync(ev.Id)).ReturnsAsync(new List<ParticipantDTO>
+        {
+            new() { Id = _userId, Name = "Organizador" },
+            new() { Id = participant, Name = "Ana" }
+        });
+        var dto = new UpdateEventDTO
+        {
+            Title = "Futebol de sábado",
+            DateTimeStart = DateTime.UtcNow.AddDays(2),
+            DateTimeEnd = DateTime.UtcNow.AddDays(2).AddHours(2),
+            MaxCapacity = 10,
+            CategoryId = _categoryId
+        };
+
+        var result = await CreateService().UpdateAsync(ev.Id, dto);
+
+        Assert.True(result.IsSuccess);
+        _events.Verify(r => r.UpdateAsync(ev), Times.Once);
+        _notifications.Verify(n => n.NotifyAsync(
+            new List<Guid> { participant }, ev.Id, "O evento \"Futebol de sábado\" foi alterado. Confira os novos detalhes."), Times.Once);
     }
 }
