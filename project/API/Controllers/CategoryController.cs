@@ -18,7 +18,7 @@ namespace API.Controllers
             _logger = logger;
         }
 
-        [Authorize]
+        [Authorize(Roles = AdminController.AdminRole)]
         [HttpPost("create")]
         public async Task<IActionResult> Create(CreateCategoryDTO dto)
         {

@@ -35,6 +35,20 @@ public class UserReportServiceTests
         _participants.Setup(r => r.HasJoinedAsync(_event.Id, _reported)).ReturnsAsync(reported);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task CreateEventReport_MotivoOutroSemDescricao_RetornaErro(string description)
+    {
+        _events.Setup(r => r.GetByIdAsync(_event.Id)).ReturnsAsync(_event);
+        var dto = new CreateEventReportDTO { EventId = _event.Id, Reason = ReportReason.Other, Description = description };
+
+        var result = await CreateService().CreateEventReport(_reporter, dto);
+
+        Assert.Equal("A descrição é obrigatória", result.Errors.Single());
+        _reports.Verify(r => r.AddAsync(It.IsAny<UserReport>()), Times.Never);
+    }
+
     [Fact]
     public async Task CreateReport_EventoInexistente_RetornaErro()
     {

@@ -240,6 +240,25 @@ public class SmallControllersTests
     private readonly Guid _userId = Guid.NewGuid();
 
     [Fact]
+    public void UserController_ListarUsuarios_ExigeLogin()
+    {
+        var method = typeof(UserController).GetMethod(nameof(API.Controllers.UserController.GetAll))!;
+
+        Assert.NotEmpty(method.GetCustomAttributes(typeof(Microsoft.AspNetCore.Authorization.AuthorizeAttribute), false));
+    }
+
+    [Fact]
+    public void CategoryController_CriarCategoria_SoAdmin()
+    {
+        var method = typeof(CategoryController).GetMethod(nameof(API.Controllers.CategoryController.Create))!;
+        var authorize = method.GetCustomAttributes(typeof(Microsoft.AspNetCore.Authorization.AuthorizeAttribute), false)
+            .Cast<Microsoft.AspNetCore.Authorization.AuthorizeAttribute>()
+            .Single();
+
+        Assert.Equal(AdminController.AdminRole, authorize.Roles);
+    }
+
+    [Fact]
     public async Task CategoryController()
     {
         var service = new Mock<ICategoryService>();

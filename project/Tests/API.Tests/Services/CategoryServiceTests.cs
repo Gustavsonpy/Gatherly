@@ -25,6 +25,15 @@ public class CategoryServiceTests
     }
 
     [Fact]
+    public async Task CreateAsync_NomeSoComEspacos_RetornaErro()
+    {
+        var result = await CreateService().CreateAsync(new CreateCategoryDTO { Name = "   " });
+
+        Assert.False(result.IsSuccess);
+        _repo.Verify(r => r.AddAsync(It.IsAny<Category>()), Times.Never);
+    }
+
+    [Fact]
     public async Task CreateAsync_NomeNovo_CriaCategoria()
     {
         _repo.Setup(r => r.AddAsync(It.IsAny<Category>())).ReturnsAsync((Category c) => c);

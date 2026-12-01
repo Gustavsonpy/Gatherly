@@ -45,6 +45,9 @@ namespace API.Services
             if (!await _eventParticipantRepository.AttendedAsync(ev.Id, userRatingDTO.RatedUserId, ev.DateTimeStart))
                 return Result<UserRatingDTO>.Failure("Este usuário não participou desse evento.");
 
+            if (await _userRatingRepository.ExistsAsync(reporterId, userRatingDTO.RatedUserId, ev.Id))
+                return Result<UserRatingDTO>.Failure("Você já avaliou essa pessoa neste evento.");
+
             var newUserRating = new UserRating
             {
                 Rate = userRatingDTO.Rate,
