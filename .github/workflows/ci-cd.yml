@@ -61,7 +61,8 @@ jobs:
             /d:sonar.scanner.scanAll=true \
             /d:sonar.cs.opencover.reportsPaths="**/TestResults/**/coverage.opencover.xml" \
             /d:sonar.javascript.lcov.reportPaths="project/frontend/coverage/frontend/lcov.info" \
-            /d:sonar.coverage.exclusions="**/Migrations/**,project/Tests/**,**/*.spec.ts"
+            /d:sonar.coverage.exclusions="**/Migrations/**,project/Tests/**,**/*.spec.ts" \
+            /d:sonar.cpd.exclusions="**/Migrations/**"
 
       - name: Restore dependencies
         run: dotnet restore ${{ env.SOLUTION_PATH }}
