@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
 import { Sidebar } from './sidebar';
 import { UserDTO, UserService } from '../../core/user/user.service';
+import { NotificationService } from '../../core/notification/notification.service';
 import { makeJwt, stubLocalStorage } from '../../testing/test-helpers';
 
 const me: UserDTO = {
@@ -19,7 +20,11 @@ const me: UserDTO = {
 async function create(getMe: () => Observable<UserDTO> = () => of(me)): Promise<ComponentFixture<Sidebar>> {
   await TestBed.configureTestingModule({
     imports: [Sidebar],
-    providers: [provideRouter([]), { provide: UserService, useValue: { getMe: vi.fn(getMe) } }],
+    providers: [
+      provideRouter([]),
+      { provide: UserService, useValue: { getMe: vi.fn(getMe) } },
+      { provide: NotificationService, useValue: { getMine: vi.fn(() => of([])) } },
+    ],
   }).compileComponents();
 
   const fixture = TestBed.createComponent(Sidebar);
@@ -61,6 +66,21 @@ describe('Sidebar', () => {
   it('transformUsername lida com nome único', async () => {
     const fixture = await create();
     expect(fixture.componentInstance.transformUsername('Ana')).toBe('Ana Ana');
+  });
+
+  it('mostra o sino de notificações', async () => {
+    const fixture = await create();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('app-notification-bell')).not.toBeNull();
+  });
+
+  it('o sino fica em uma linha própria, fora do bloco com foto e nome', async () => {
+    const fixture = await create();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('#user-info app-notification-bell')).toBeNull();
+    expect(fixture.nativeElement.querySelector('#bottom-part app-notification-bell')).not.toBeNull();
   });
 
   it('não mostra o link de administração para usuário comum', async () => {

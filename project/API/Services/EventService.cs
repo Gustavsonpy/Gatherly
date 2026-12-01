@@ -3,6 +3,7 @@ using API.DTO.Event;
 using API.Interfaces;
 using API.Interfaces.Category;
 using API.Interfaces.Event;
+using API.Interfaces.Notification;
 using API.Interfaces.Participant;
 using API.Models;
 using API.Repositories;
@@ -17,13 +18,15 @@ namespace API.Services
         private readonly ICurrentUserService _currentUserService;
         private readonly IEventParticipantRepository _participantRepository;
         private readonly ICategoryRepository _categoryRepository;
+        private readonly INotificationService _notificationService;
 
         public EventService(
             IEventRepository eventRepository,
             IUserRepository userRepository,
             IEventParticipantRepository participantRepository,
             ICurrentUserService currentUserService,
-            ICategoryRepository categoryRepository
+            ICategoryRepository categoryRepository,
+            INotificationService notificationService
             )
         {
             _eventRepository = eventRepository;
@@ -31,6 +34,7 @@ namespace API.Services
             _participantRepository = participantRepository;
             _currentUserService = currentUserService;
             _categoryRepository = categoryRepository;
+            _notificationService = notificationService;
         }
 
         public async Task<Result<EventDTO>> CreateAsync(CreateEventDTO createEventDTO, Guid userId)
@@ -233,6 +237,8 @@ namespace API.Services
 
             await _eventRepository.UpdateAsync(ev);
 
+            await NotifyParticipantsAsync(ev, $"O evento \"{ev.Title}\" foi alterado. Confira os novos detalhes.");
+
             var updated = await GetByIdAsync(eventId);
 
             return updated.IsSuccess
@@ -391,6 +397,8 @@ namespace API.Services
             ev.CanceledAt = DateTime.UtcNow;
             await _eventRepository.UpdateAsync(ev);
 
+            await NotifyParticipantsAsync(ev, $"O evento \"{ev.Title}\" foi cancelado pelo organizador.");
+
             return Result<bool>.Success(true);
         }
 
@@ -442,6 +450,18 @@ namespace API.Services
                     p.LeftAt == null),
             Status = GetStatus(e),
         };
+        
+        private async Task NotifyParticipantsAsync(Event ev, string message)
+        {
+            var participants = await _participantRepository.GetParticipantsByEventAsync(ev.Id);
+
+            var userIds = participants
+                .Select(p => p.Id)
+                .Where(id => id != ev.UserId)
+                .ToList();
+
+            await _notificationService.NotifyAsync(userIds, ev.Id, message);
+        }
 
         private static bool IsOwnUploadUrl(string url, string folder){
             return Uri.TryCreate(url, UriKind.Absolute, out var uri)

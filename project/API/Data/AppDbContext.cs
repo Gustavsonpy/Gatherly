@@ -12,6 +12,7 @@ namespace API.Data
         public DbSet<EventParticipant> EventParticipants { get; set; }
         public DbSet<UserReport> UserReports { get; set; }
         public DbSet<UserRating> UserRatings { get; set; }
+        public DbSet<Notification> Notifications { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

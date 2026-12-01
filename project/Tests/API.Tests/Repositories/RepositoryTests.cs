@@ -407,3 +407,71 @@ public class UserReportRepositoryTests : RepositoryTestBase
         Assert.False(await repo.ExistsAsync(Owner.Id, Other.Id, Event.Id, ReportReason.Other));
     }
 }
+
+public class NotificationRepositoryTests : RepositoryTestBase
+{
+    private NotificationRepository Repo => new(Db);
+
+    [Fact]
+    public async Task AddRange_EListarPorUsuario_MaisRecentesPrimeiro()
+    {
+        await Repo.AddRangeAsync(new List<Notification>
+        {
+            new() { UserId = Other.Id, EventId = Event.Id, Message = "antiga", CreatedAt = DateTime.UtcNow.AddHours(-1) },
+            new() { UserId = Other.Id, EventId = Event.Id, Message = "nova", CreatedAt = DateTime.UtcNow },
+            new() { UserId = Owner.Id, EventId = Event.Id, Message = "de outro usuário", CreatedAt = DateTime.UtcNow }
+        });
+
+        var list = await Repo.GetByUserAsync(Other.Id);
+
+        Assert.Equal(new[] { "nova", "antiga" }, list.Select(n => n.Message));
+    }
+
+    [Fact]
+    public async Task GetByUser_RetornaApenasAsCincoMaisRecentes()
+    {
+        var notifications = Enumerable.Range(1, 6)
+            .Select(i => new Notification
+            {
+                UserId = Other.Id,
+                EventId = Event.Id,
+                Message = $"n{i}",
+                CreatedAt = DateTime.UtcNow.AddMinutes(i)
+            })
+            .ToList();
+        await Repo.AddRangeAsync(notifications);
+
+        var list = await Repo.GetByUserAsync(Other.Id);
+
+        Assert.Equal(new[] { "n6", "n5", "n4", "n3", "n2" }, list.Select(n => n.Message));
+    }
+
+    [Fact]
+    public async Task GetById_EUpdate_MarcaComoLida()
+    {
+        var n = new Notification { UserId = Other.Id, EventId = Event.Id, Message = "oi", CreatedAt = DateTime.UtcNow };
+        await Repo.AddRangeAsync(new List<Notification> { n });
+
+        var found = await Repo.GetByIdAsync(n.Id);
+        found!.ReadAt = DateTime.UtcNow;
+        await Repo.UpdateAsync(found);
+
+        Assert.NotNull((await Repo.GetByIdAsync(n.Id))!.ReadAt);
+        Assert.Null(await Repo.GetByIdAsync(Guid.NewGuid()));
+    }
+
+    [Fact]
+    public async Task MarkAllAsRead_MarcaApenasAsDoUsuario()
+    {
+        var minha1 = new Notification { UserId = Other.Id, EventId = Event.Id, Message = "a", CreatedAt = DateTime.UtcNow };
+        var minha2 = new Notification { UserId = Other.Id, EventId = Event.Id, Message = "b", CreatedAt = DateTime.UtcNow };
+        var deOutro = new Notification { UserId = Owner.Id, EventId = Event.Id, Message = "c", CreatedAt = DateTime.UtcNow };
+        await Repo.AddRangeAsync(new List<Notification> { minha1, minha2, deOutro });
+
+        await Repo.MarkAllAsReadAsync(Other.Id);
+
+        Assert.NotNull((await Repo.GetByIdAsync(minha1.Id))!.ReadAt);
+        Assert.NotNull((await Repo.GetByIdAsync(minha2.Id))!.ReadAt);
+        Assert.Null((await Repo.GetByIdAsync(deOutro.Id))!.ReadAt);
+    }
+}

@@ -4,6 +4,7 @@ using API.DTO;
 using API.DTO.Category;
 using API.DTO.Comment;
 using API.DTO.Event;
+using API.DTO.Notification;
 using API.DTO.Rate;
 using API.DTO.Report;
 using API.DTO.User;
@@ -11,6 +12,7 @@ using API.Interfaces;
 using API.Interfaces.Category;
 using API.Interfaces.Comment;
 using API.Interfaces.Event;
+using API.Interfaces.Notification;
 using API.Interfaces.Rate;
 using API.Interfaces.Report;
 using API.Services;
@@ -274,6 +276,28 @@ public class SmallControllersTests
         Assert.IsType<BadRequestObjectResult>(await c.Create(new CreateCommentDTO()));
         Assert.IsType<BadRequestObjectResult>(await c.GetAll());
         Assert.IsType<BadRequestObjectResult>(await c.GetCommentByEvent(eventId));
+    }
+
+    [Fact]
+    public async Task NotificationController()
+    {
+        var service = new Mock<INotificationService>();
+        var c = new NotificationController(service.Object);
+        var id = Guid.NewGuid();
+
+        service.Setup(s => s.GetMyNotificationsAsync()).ReturnsAsync(Result<List<NotificationDTO>>.Success(new()));
+        service.Setup(s => s.MarkAsReadAsync(id)).ReturnsAsync(Result<bool>.Success(true));
+        service.Setup(s => s.MarkAllAsReadAsync()).ReturnsAsync(Result<bool>.Success(true));
+        Assert.IsType<OkObjectResult>(await c.GetMine());
+        Assert.IsType<NoContentResult>(await c.MarkAsRead(id));
+        Assert.IsType<NoContentResult>(await c.MarkAllAsRead());
+
+        service.Setup(s => s.GetMyNotificationsAsync()).ReturnsAsync(Result<List<NotificationDTO>>.Failure("x"));
+        service.Setup(s => s.MarkAsReadAsync(id)).ReturnsAsync(Result<bool>.Failure("x"));
+        service.Setup(s => s.MarkAllAsReadAsync()).ReturnsAsync(Result<bool>.Failure("x"));
+        Assert.IsType<BadRequestObjectResult>(await c.GetMine());
+        Assert.IsType<BadRequestObjectResult>(await c.MarkAsRead(id));
+        Assert.IsType<BadRequestObjectResult>(await c.MarkAllAsRead());
     }
 
     [Fact]
