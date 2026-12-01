@@ -68,7 +68,10 @@ export class GenericInput {
     if (errors['required']) return 'Campo obrigatório';
     if (errors['maxlength']) return `Máximo de ${errors['maxlength'].requiredLength} caracteres`;
     if (errors['minlength']) return `Mínimo de ${errors['minlength'].requiredLength} caracteres`;
+    if (errors['min']) return `O valor mínimo é ${errors['min'].min}`;
+    if (errors['max']) return `O valor máximo é ${errors['max'].max}`;
     if (errors['email']) return 'E-mail inválido';
+    if (errors['invalidName']) return 'O nome deve conter apenas letras';
     if (errors['mismatch']) return 'As senhas precisam ser iguais';
 
     return this.errorMessage();

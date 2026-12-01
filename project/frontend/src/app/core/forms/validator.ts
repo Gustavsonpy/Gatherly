@@ -18,3 +18,18 @@ export function passwordsMatchValidator(group: AbstractControl): ValidationError
 
   return null;
 }
+
+const NAME_REGEX = /^[\p{L}\s'.-]+$/u;
+const EMAIL_REGEX = /^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/;
+
+export function nameValidator(control: AbstractControl): ValidationErrors | null {
+  const value = control.value ?? '';
+  if (!value) return null;
+  return NAME_REGEX.test(value.trim()) ? null : { invalidName: true };
+}
+
+export function emailValidator(control: AbstractControl): ValidationErrors | null {
+  const value = control.value ?? '';
+  if (!value) return null;
+  return EMAIL_REGEX.test(value.trim()) ? null : { email: true };
+}

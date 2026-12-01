@@ -40,6 +40,12 @@ describe('Settings', () => {
     expect(navigate).toHaveBeenCalledWith(['/login']);
   });
 
+  it('rejeita nome só com números', () => {
+    const { completeName } = create().form.controls;
+    completeName.setValue('12345');
+    expect(completeName.hasError('invalidName')).toBe(true);
+  });
+
   it('tem as abas Conta e Aparência', () => {
     expect(create().tabs.map((t) => t.id)).toEqual(['account', 'appearance']);
   });

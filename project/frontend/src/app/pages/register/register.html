@@ -49,11 +49,6 @@
                 placeholder="Mínimo 6 caracteres"
               />
           </div>
-
-          <div id="terms-container" class="flex gap-3">
-            <input type="checkbox" id="accept-terms" class="shrink-0 mt-1">
-            <label for="accept-terms" class="text-sm">Li e estou de acordo com o <span class="text-primary">Termo de uso</span> e a <span class="text-primary">Política de privacidade</span></label>
-          </div>
           
           @if (errorMessage(); as msg) {
             <span class="text-red-500 text-[12px]" role="alert">{{ msg }}</span>

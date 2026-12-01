@@ -1,5 +1,5 @@
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { passwordsMatchValidator } from './validator';
+import { emailValidator, nameValidator, passwordsMatchValidator } from './validator';
 
 describe('passwordsMatchValidator', () => {
   const makeForm = () =>
@@ -42,5 +42,38 @@ describe('passwordsMatchValidator', () => {
 
   it('retorna null quando não existe confirm_password', () => {
     expect(passwordsMatchValidator(new FormGroup({ password: new FormControl('x') }))).toBeNull();
+  });
+});
+
+describe('nameValidator', () => {
+  const check = (value: string) => nameValidator(new FormControl(value));
+
+  it.each(['Ana', 'Ana Maria', "João D'Ávila-Souza"])('aceita "%s"', (value) => {
+    expect(check(value)).toBeNull();
+  });
+
+  it.each(['12345', 'Ana123', '@@@'])('rejeita "%s"', (value) => {
+    expect(check(value)).toEqual({ invalidName: true });
+  });
+
+  it('deixa o campo vazio para o required', () => {
+    expect(check('')).toBeNull();
+  });
+});
+
+describe('emailValidator', () => {
+  const check = (value: string) => emailValidator(new FormControl(value));
+
+  it('aceita e-mail com domínio completo', () => {
+    expect(check('ana@email.com')).toBeNull();
+    expect(check('ana@email.com.br')).toBeNull();
+  });
+
+  it.each(['ana@email', 'ana@email.', 'ana@.com', 'ana', 'ana @email.com'])('rejeita "%s"', (value) => {
+    expect(check(value)).toEqual({ email: true });
+  });
+
+  it('deixa o campo vazio para o required', () => {
+    expect(check('')).toBeNull();
   });
 });

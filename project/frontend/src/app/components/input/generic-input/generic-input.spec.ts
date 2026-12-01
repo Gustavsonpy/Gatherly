@@ -87,8 +87,17 @@ describe('GenericInput', () => {
         .toBe('Mínimo de 6 caracteres');
     });
 
+    it('valor mínimo e máximo', () => {
+      expect(messageFor({ min: { min: 2, actual: 1 } })).toBe('O valor mínimo é 2');
+      expect(messageFor({ max: { max: 1000, actual: 1001 } })).toBe('O valor máximo é 1000');
+    });
+
     it('e-mail inválido', () => {
       expect(messageFor({ email: true })).toBe('E-mail inválido');
+    });
+
+    it('nome inválido', () => {
+      expect(messageFor({ invalidName: true })).toBe('O nome deve conter apenas letras');
     });
 
     it('senhas diferentes', () => {

@@ -99,6 +99,26 @@ describe('Register', () => {
     expect(password.hasError('maxlength')).toBe(true);
   });
 
+  it('não envia quando o nome tem só números', () => {
+    const c = create();
+    c.form.setValue({ ...validForm, name: '12345' });
+
+    c.submit();
+
+    expect(c.form.controls.name.hasError('invalidName')).toBe(true);
+    expect(userService.create).not.toHaveBeenCalled();
+  });
+
+  it('não envia quando o e-mail não tem domínio completo', () => {
+    const c = create();
+    c.form.setValue({ ...validForm, email: 'ana@email' });
+
+    c.submit();
+
+    expect(c.form.controls.email.hasError('email')).toBe(true);
+    expect(userService.create).not.toHaveBeenCalled();
+  });
+
   it('exibe a mensagem de erro geral na tela', () => {
     userService.create.mockReturnValue(
       throwError(() => new HttpErrorResponse({ status: 500, error: { errors: ['Erro no servidor.'] } })),
@@ -116,12 +136,5 @@ describe('Register', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Erro no servidor.');
-  });
-
-  it('o checkbox dos termos tem um label associado', () => {
-    create();
-    const field = document.querySelector<HTMLElement>('input[type="checkbox"]');
-    expect(field?.id).toBeTruthy();
-    expect(document.querySelector(`label[for="${field!.id}"]`)).not.toBeNull();
   });
 });

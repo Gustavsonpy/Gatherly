@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from "@angular/core";
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
+import { nameValidator } from "../../core/forms/validator";
 import { Sidebar } from "../../components/sidebar/sidebar";
 import { GenericInput } from "../../components/input/generic-input/generic-input";
 import { GenericButton } from "../../components/buttons/generic-button";
@@ -41,7 +42,7 @@ export class Settings implements OnInit {
     ];
 
     readonly form = new FormGroup<UserForm>({
-        completeName: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+        completeName: new FormControl('', { nonNullable: true, validators: [Validators.required, nameValidator] }),
         email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
         biography: new FormControl('', { nonNullable: true }),
         birthDate: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
