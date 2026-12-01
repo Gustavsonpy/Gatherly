@@ -99,7 +99,7 @@ export class NewEvent implements OnInit {
         city: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
         spots: new FormControl(0, {
             nonNullable: true,
-            validators: [Validators.required, Validators.min(1)],
+            validators: [Validators.required, Validators.min(2), Validators.max(1000)],
         }),
     });
 
@@ -325,7 +325,13 @@ export class NewEvent implements OnInit {
 
         const start = new Date(`${v.dateStart}T${v.timeStart}`);
         const end = new Date(`${v.dateStart}T${v.timeEnd}`);
-        if (end <= start) end.setDate(end.getDate() + 1);
+
+        if (v.timeEnd === v.timeStart) {
+            this.errorMessage.set('O término deve ser depois do início');
+            return;
+        }
+
+        if (end < start) end.setDate(end.getDate() + 1);
 
         this.submitting.set(true);
         this.errorMessage.set(null);

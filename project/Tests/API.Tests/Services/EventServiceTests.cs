@@ -93,6 +93,49 @@ public class EventServiceTests
     }
 
     [Theory]
+    [InlineData("111111111")]
+    [InlineData("@@@")]
+    public async Task CreateAsync_CidadeComNumerosOuSimbolos_RetornaErro(string city)
+    {
+        _categories.Setup(r => r.GetByIdAsync(_categoryId)).ReturnsAsync(new Category { Id = _categoryId, Name = "Esportes" });
+        var dto = ValidCreateDto();
+        dto.City = city;
+
+        var result = await CreateService().CreateAsync(dto, _userId);
+
+        Assert.Equal("A cidade deve conter apenas letras.", result.Errors.Single());
+        _events.Verify(r => r.AddAsync(It.IsAny<Event>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData("1111111111")]
+    [InlineData("123, 456")]
+    public async Task CreateAsync_LocalizacaoSemLetras_RetornaErro(string localization)
+    {
+        _categories.Setup(r => r.GetByIdAsync(_categoryId)).ReturnsAsync(new Category { Id = _categoryId, Name = "Esportes" });
+        var dto = ValidCreateDto();
+        dto.Localization = localization;
+
+        var result = await CreateService().CreateAsync(dto, _userId);
+
+        Assert.Equal("Informe um endereço válido.", result.Errors.Single());
+    }
+
+    [Fact]
+    public async Task CreateAsync_EnderecoComNumero_EhValido()
+    {
+        _categories.Setup(r => r.GetByIdAsync(_categoryId)).ReturnsAsync(new Category { Id = _categoryId, Name = "Esportes" });
+        _events.Setup(r => r.AddAsync(It.IsAny<Event>())).ReturnsAsync((Event e) => e);
+        var dto = ValidCreateDto();
+        dto.Localization = "Rua XV de Novembro, 1234";
+        dto.City = "São José dos Pinhais";
+
+        var result = await CreateService().CreateAsync(dto, _userId);
+
+        Assert.True(result.IsSuccess);
+    }
+
+    [Theory]
     [InlineData("nao-e-url")]
     [InlineData("ftp://localhost/uploads/events/a.jpg")]
     [InlineData("http://localhost/uploads/users/a.jpg")]
@@ -282,6 +325,103 @@ public class EventServiceTests
         var result = await CreateService().UpdateAsync(ev.Id, new UpdateEventDTO());
 
         Assert.Equal("Apenas o organizador pode editar o evento.", result.Errors.Single());
+    }
+
+    private UpdateEventDTO ValidUpdateDto() => new()
+    {
+        Title = "Futebol de sábado",
+        Description = "Partida",
+        DateTimeStart = DateTime.UtcNow.AddDays(2),
+        DateTimeEnd = DateTime.UtcNow.AddDays(2).AddHours(2),
+        Localization = "Parque",
+        MaxCapacity = 10,
+        City = "Curitiba",
+        UrlImage = "http://localhost:5008/uploads/events/a.jpg",
+        CategoryId = _categoryId
+    };
+
+    private Event SetupOwnEvent()
+    {
+        var ev = FutureEvent(_userId);
+        _events.Setup(r => r.GetByIdAsync(ev.Id)).ReturnsAsync(ev);
+        _categories.Setup(r => r.GetByIdAsync(_categoryId)).ReturnsAsync(new Category { Id = _categoryId, Name = "Esportes" });
+        _participants.Setup(r => r.GetParticipantsByEventAsync(ev.Id)).ReturnsAsync(new List<ParticipantDTO>());
+        return ev;
+    }
+
+    [Fact]
+    public async Task UpdateAsync_TituloSoComEspacos_RetornaErro()
+    {
+        var ev = SetupOwnEvent();
+        var dto = ValidUpdateDto();
+        dto.Title = "   ";
+
+        var result = await CreateService().UpdateAsync(ev.Id, dto);
+
+        Assert.Equal("O título é obrigatório.", result.Errors.Single());
+        _events.Verify(r => r.UpdateAsync(It.IsAny<Event>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateAsync_ImagemExterna_RetornaErro()
+    {
+        var ev = SetupOwnEvent();
+        var dto = ValidUpdateDto();
+        dto.UrlImage = "https://site-qualquer.com/foto.png";
+
+        var result = await CreateService().UpdateAsync(ev.Id, dto);
+
+        Assert.Equal("Imagem inválida.", result.Errors.Single());
+    }
+
+    [Fact]
+    public async Task UpdateAsync_CategoriaInexistente_RetornaErro()
+    {
+        var ev = SetupOwnEvent();
+        var dto = ValidUpdateDto();
+        dto.CategoryId = Guid.NewGuid();
+
+        var result = await CreateService().UpdateAsync(ev.Id, dto);
+
+        Assert.Equal("Categoria não encontrada.", result.Errors.Single());
+    }
+
+    [Fact]
+    public async Task UpdateAsync_CidadeELocalizacaoInvalidas_RetornaErros()
+    {
+        var ev = SetupOwnEvent();
+        var dto = ValidUpdateDto();
+        dto.City = "111111111";
+        dto.Localization = "1111111111";
+
+        var result = await CreateService().UpdateAsync(ev.Id, dto);
+
+        Assert.Equal(new[] { "A cidade deve conter apenas letras.", "Informe um endereço válido." }, result.Errors);
+        _events.Verify(r => r.UpdateAsync(It.IsAny<Event>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateAsync_TituloIgualAOutroEvento_Permite()
+    {
+        // Eventos recorrentes podem ter o mesmo nome (mesma regra da criação)
+        var ev = SetupOwnEvent();
+        _events.Setup(r => r.GetByTitle("Futebol de sábado")).ReturnsAsync(FutureEvent());
+
+        var result = await CreateService().UpdateAsync(ev.Id, ValidUpdateDto());
+
+        Assert.True(result.IsSuccess);
+    }
+
+    [Fact]
+    public async Task UpdateAsync_SalvaTituloSemEspacosNasPontas()
+    {
+        var ev = SetupOwnEvent();
+        var dto = ValidUpdateDto();
+        dto.Title = "  Futebol de sábado  ";
+
+        await CreateService().UpdateAsync(ev.Id, dto);
+
+        Assert.Equal("Futebol de sábado", ev.Title);
     }
 
     // ---------- JoinAsync ----------
@@ -547,14 +687,8 @@ public class EventServiceTests
             new() { Id = _userId, Name = "Organizador" },
             new() { Id = participant, Name = "Ana" }
         });
-        var dto = new UpdateEventDTO
-        {
-            Title = "Futebol de sábado",
-            DateTimeStart = DateTime.UtcNow.AddDays(2),
-            DateTimeEnd = DateTime.UtcNow.AddDays(2).AddHours(2),
-            MaxCapacity = 10,
-            CategoryId = _categoryId
-        };
+        _categories.Setup(r => r.GetByIdAsync(_categoryId)).ReturnsAsync(new Category { Id = _categoryId, Name = "Esportes" });
+        var dto = ValidUpdateDto();
 
         var result = await CreateService().UpdateAsync(ev.Id, dto);
 

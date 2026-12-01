@@ -55,6 +55,40 @@ describe('NewEvent', () => {
     toast = { success: vi.fn() };
   });
 
+  it('vagas precisam ficar entre 2 e 1000 (o organizador já ocupa uma)', () => {
+    const { spots } = create().form.controls;
+
+    spots.setValue(1);
+    expect(spots.hasError('min')).toBe(true);
+    spots.setValue(1001);
+    expect(spots.hasError('max')).toBe(true);
+    spots.setValue(2);
+    expect(spots.valid).toBe(true);
+  });
+
+  it('não envia quando início e término são no mesmo horário', () => {
+    const c = create();
+    fillValidForm(c);
+    c.form.patchValue({ timeStart: '10:00', timeEnd: '10:00' });
+
+    c.submit();
+
+    expect(c.errorMessage()).toBe('O término deve ser depois do início');
+    expect(eventService['createEvent']).not.toHaveBeenCalled();
+  });
+
+  it('evento que passa da meia-noite termina no dia seguinte', () => {
+    const c = create();
+    fillValidForm(c);
+    c.form.patchValue({ timeStart: '22:00', timeEnd: '02:00' });
+
+    c.submit();
+
+    const payload = eventService['createEvent'].mock.calls[0][0];
+    const hours = (new Date(payload.dateTimeEnd).getTime() - new Date(payload.dateTimeStart).getTime()) / 3_600_000;
+    expect(hours).toBe(4);
+  });
+
   it('cancelar volta para a lista de eventos', () => {
     create().cancel();
 
