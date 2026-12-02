@@ -5,7 +5,7 @@ import { GenericButton   } from '../../components/buttons/generic-button';
 import { GenericInput } from '../../components/input/generic-input/generic-input';
 import { UserService } from '../../core/user/user.service';
 import { applyFieldErrors } from '../../core/forms/field-errors.util';
-import { passwordsMatchValidator } from '../../core/forms/validator';
+import { emailValidator, nameValidator, passwordsMatchValidator } from '../../core/forms/validator';
 
 interface RegisterForm {
   name: FormControl<string>,
@@ -26,11 +26,11 @@ export class Register {
     readonly form = new FormGroup<RegisterForm>({
       name: new FormControl('', {
         nonNullable: true,
-        validators: [Validators.required, Validators.maxLength(150)]
+        validators: [Validators.required, Validators.maxLength(150), nameValidator]
       }),
       email: new FormControl('', {
         nonNullable: true,
-        validators: [Validators.required, Validators.maxLength(256), Validators.email]
+        validators: [Validators.required, Validators.maxLength(256), emailValidator]
       }),
       password: new FormControl('', {
         nonNullable: true,

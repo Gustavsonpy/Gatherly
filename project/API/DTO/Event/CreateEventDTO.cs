@@ -22,7 +22,8 @@ public class CreateEventDTO
     [MaxLength(500)]
     public string Localization { get; set; }
 
-    [Range(1, 1000, ErrorMessage = "A capacidade deve ser entre 1 e 1000.")]
+    [JsonRequired]
+    [Range(2, 1000, ErrorMessage = "A capacidade deve ser entre 2 e 1000.")]
     public int MaxCapacity { get; set; }
 
     [Required(ErrorMessage = "A cidade é obrigatória.")]

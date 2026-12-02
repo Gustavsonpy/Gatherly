@@ -30,7 +30,7 @@ export class Sidebar implements OnInit {
   }
 
   usernamee = signal<string>('');
-  userPhoto = signal<string | null>('');
+  userPhoto = signal<string | null>(null);
 
   ngOnInit(): void {
     this.userService.getMe().subscribe({

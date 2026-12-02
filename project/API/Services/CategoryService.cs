@@ -20,6 +20,9 @@ namespace API.Services
         {
             var errors = new List<string>();
 
+            if (string.IsNullOrWhiteSpace(createCategoryDTO.Name))
+                return Result<CategoryDTO>.Failure("Informe o nome da categoria.");
+
             var existedCategory = await _categoryRepository.GetByName(createCategoryDTO.Name);
 
             if (existedCategory is not null)

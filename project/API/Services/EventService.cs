@@ -45,6 +45,8 @@ namespace API.Services
             if (string.IsNullOrWhiteSpace(title))
                 errors.Add("O título é obrigatório.");
 
+            errors.AddRange(ValidatePlace(createEventDTO.City, createEventDTO.Localization));
+
             if (createEventDTO.DateTimeStart <= DateTime.UtcNow)
                 errors.Add("O evento deve começar no futuro.");
 
@@ -202,9 +204,12 @@ namespace API.Services
 
             var errors = new List<string>();
 
-            var sameTitle = await _eventRepository.GetByTitle(dto.Title);
-            if (sameTitle is not null && sameTitle.Id != eventId)
-                errors.Add("Já existe um evento com esse nome");
+            var title = (dto.Title ?? string.Empty).Trim();
+
+            if (string.IsNullOrWhiteSpace(title))
+                errors.Add("O título é obrigatório.");
+
+            errors.AddRange(ValidatePlace(dto.City, dto.Localization));
 
             if (dto.DateTimeStart <= DateTime.UtcNow)
                 errors.Add("A data de início deve ser futura");
@@ -216,10 +221,16 @@ namespace API.Services
             if (dto.MaxCapacity < participantsCount)
                 errors.Add($"O evento já tem {participantsCount} participantes, as vagas não podem ser menores que isso");
 
+            if (!IsOwnUploadUrl(dto.UrlImage, "events"))
+                errors.Add("Imagem inválida.");
+
+            if (await _categoryRepository.GetByIdAsync(dto.CategoryId) is null)
+                errors.Add("Categoria não encontrada.");
+
             if (errors.Any())
                 return Result<ReturnEventDTO>.Failure(errors);
 
-            ev.Title = dto.Title;
+            ev.Title = title;
             ev.Description = dto.Description;
             ev.DateTimeStart = dto.DateTimeStart;
             ev.DateTimeEnd = dto.DateTimeEnd;
@@ -468,6 +479,15 @@ namespace API.Services
             && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
             && uri.AbsolutePath.StartsWith($"/uploads/{folder}/", StringComparison.OrdinalIgnoreCase);
         }
+        private static IEnumerable<string> ValidatePlace(string? city, string? localization)
+        {
+            if (!string.IsNullOrWhiteSpace(city) && !UserFieldValidator.IsValidCity(city.Trim()))
+                yield return "A cidade deve conter apenas letras.";
+
+            if (!string.IsNullOrWhiteSpace(localization) && !localization.Any(char.IsLetter))
+                yield return "Informe um endereço válido.";
+        }
+
         private static string GetStatus(Event e) =>
             e.CanceledAt is not null ? "canceled"
             : DateTime.UtcNow < e.DateTimeStart ? "upcoming"

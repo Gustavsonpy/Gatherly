@@ -9,7 +9,7 @@ export enum ToasterSuccessEventMessage {
 }
 
 export enum ToasterErrorEventMessage {
-    report_user = 'Erro ao denunciar o usuário!',
+    report_user = 'Erro ao enviar a denúncia!',
     rating_user = 'Erro ao avaliar o usuário!'
 }
 

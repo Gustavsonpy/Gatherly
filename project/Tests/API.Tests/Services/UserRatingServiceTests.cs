@@ -103,6 +103,18 @@ public class UserRatingServiceTests
     }
 
     [Fact]
+    public async Task CreateRatingAsync_JaAvaliouEssaPessoaNoEvento_RetornaErro()
+    {
+        SetupAttended();
+        _ratings.Setup(r => r.ExistsAsync(_reporter, _rated, _pastEvent.Id)).ReturnsAsync(true);
+
+        var result = await CreateService().CreateRatingAsync(_reporter, Dto());
+
+        Assert.Equal("Você já avaliou essa pessoa neste evento.", result.Errors.Single());
+        _ratings.Verify(r => r.AddAsync(It.IsAny<UserRating>()), Times.Never);
+    }
+
+    [Fact]
     public async Task CreateRatingAsync_Valida_SalvaAvaliacao()
     {
         SetupAttended();

@@ -26,6 +26,8 @@ namespace API.Services
 
             if (string.IsNullOrWhiteSpace(name))
                 fieldErrors["name"] = new() { "Informe seu nome." };
+            else if (!UserFieldValidator.IsValidName(name))
+                fieldErrors["name"] = new() { "O nome deve conter apenas letras." };
 
             if (userDTO.Birthday == default)
                 fieldErrors["birthDate"] = new() { "Informe sua data de nascimento." };
@@ -33,8 +35,12 @@ namespace API.Services
                 fieldErrors["birthDate"] = new() { "A data não pode ultrapassar o dia de hoje" };
             else if (userDTO.Birthday.Date > DateTime.Today.AddYears(-13))
                 fieldErrors["birthDate"] = new() { "Você precisa ter pelo menos 13 anos." };
+            else if (userDTO.Birthday.Date < DateTime.Today.AddYears(-120))
+                fieldErrors["birthDate"] = new() { "Informe uma data de nascimento válida." };
 
-            if (await _userRepository.GetByEmail(email) is not null)
+            if (!UserFieldValidator.IsValidEmail(email))
+                fieldErrors["email"] = new() { "E-mail inválido." };
+            else if (await _userRepository.GetByEmail(email) is not null)
                 fieldErrors["email"] = new() { "Já existe uma conta com esse e-mail." };
 
             if(fieldErrors.Any())
@@ -42,8 +48,8 @@ namespace API.Services
 
             var newUser = new User
             {
-                Name = userDTO.Name,
-                Email = userDTO.Email,
+                Name = name,
+                Email = email,
                 Birthday = DateTime.SpecifyKind(userDTO.Birthday, DateTimeKind.Utc),
                 HashPassword = BCrypt.Net.BCrypt.HashPassword(userDTO.Password),
                 RegisterDate = DateTime.UtcNow,
@@ -78,11 +84,20 @@ namespace API.Services
 
             if (string.IsNullOrWhiteSpace(name))
                 fieldErrors["name"] = new List<string> { "Informe seu nome." };
+            else if (!UserFieldValidator.IsValidName(name))
+                fieldErrors["name"] = new List<string> { "O nome deve conter apenas letras." };
 
             if (dto.Birthday == default)
                 fieldErrors["birthday"] = new List<string> { "Informe sua data de nascimento." };
             else if (dto.Birthday.Date > DateTime.Today)
                 fieldErrors["birthday"] = new List<string> { "A data de nascimento não pode ser no futuro." };
+            else if (dto.Birthday.Date > DateTime.Today.AddYears(-13))
+                fieldErrors["birthday"] = new List<string> { "Você precisa ter pelo menos 13 anos." };
+            else if (dto.Birthday.Date < DateTime.Today.AddYears(-120))
+                fieldErrors["birthday"] = new List<string> { "Informe uma data de nascimento válida." };
+
+            if (!string.IsNullOrWhiteSpace(dto.City) && !UserFieldValidator.IsValidCity(dto.City.Trim()))
+                fieldErrors["city"] = new List<string> { "A cidade deve conter apenas letras." };
 
             if (fieldErrors.Count > 0)
                 return Result<UserDTO>.Failure(fieldErrors);

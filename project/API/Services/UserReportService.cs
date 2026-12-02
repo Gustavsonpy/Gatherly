@@ -34,6 +34,9 @@ namespace API.Services
             if (ev.UserId == reporterId)
                 return Result<UserReportDTO>.Failure("Você não pode denunciar o seu próprio evento.");
 
+            if (reportDTO.Reason == ReportReason.Other && string.IsNullOrWhiteSpace(reportDTO.Description))
+                return Result<UserReportDTO>.Failure("A descrição é obrigatória");
+
             if (!Enum.IsDefined(typeof(ReportReason), reportDTO.Reason))
                 return Result<UserReportDTO>.Failure("Motivo da denúncia inválido.");
 

@@ -31,6 +31,7 @@ namespace API.Controllers
             return Ok(result.Value);
         }
         
+        [Authorize]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {

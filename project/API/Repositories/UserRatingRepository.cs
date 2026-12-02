@@ -23,6 +23,12 @@ namespace API.Repositories
             return userRating;
         }
 
+        public Task<bool> ExistsAsync(Guid reporterId, Guid ratedUserId, Guid eventId)
+        {
+            return _context.UserRatings.AnyAsync(r =>
+                r.ReporterId == reporterId && r.RatedUserId == ratedUserId && r.EventId == eventId);
+        }
+
         public async Task<List<UserRating>> GetAllAsync()
         {
             return await _context.UserRatings

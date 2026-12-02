@@ -81,6 +81,7 @@ export class NewEvent implements OnInit {
 
     readonly submitting = signal(false);
     readonly errorMessage = signal<string | null>(null);
+    private readonly categoryError = 'Escolha uma categoria';
     
 
     readonly editingId = signal<string | null>(null);
@@ -99,7 +100,7 @@ export class NewEvent implements OnInit {
         city: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
         spots: new FormControl(0, {
             nonNullable: true,
-            validators: [Validators.required, Validators.min(1)],
+            validators: [Validators.required, Validators.min(2), Validators.max(1000)],
         }),
     });
 
@@ -222,6 +223,9 @@ export class NewEvent implements OnInit {
     selectCategory(category: CategoryModel): void {
         this.categoryValue.set(category);
         this.form.controls.category.setValue(category.id);
+        if (this.errorMessage() === this.categoryError) {
+            this.errorMessage.set(null);
+        }
     }
 
     async onImageSelected(event: Event): Promise<void> {
@@ -310,6 +314,9 @@ export class NewEvent implements OnInit {
 
         if (this.form.invalid) {
             this.form.markAllAsTouched();
+            if (this.form.controls.category.invalid) {
+                this.errorMessage.set(this.categoryError);
+            }
             return;
         }
 
@@ -325,7 +332,13 @@ export class NewEvent implements OnInit {
 
         const start = new Date(`${v.dateStart}T${v.timeStart}`);
         const end = new Date(`${v.dateStart}T${v.timeEnd}`);
-        if (end <= start) end.setDate(end.getDate() + 1);
+
+        if (v.timeEnd === v.timeStart) {
+            this.errorMessage.set('O término deve ser depois do início');
+            return;
+        }
+
+        if (end < start) end.setDate(end.getDate() + 1);
 
         this.submitting.set(true);
         this.errorMessage.set(null);

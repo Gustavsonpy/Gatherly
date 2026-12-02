@@ -39,6 +39,22 @@ public class UserServiceTests
     }
 
     [Fact]
+    public async Task CreateAsync_SalvaEmailEmMinusculasESemEspacos()
+    {
+        // O login busca pelo e-mail em minúsculas; se salvar como foi digitado, a pessoa nunca consegue entrar
+        // e outra conta pode ser criada com o mesmo e-mail mudando só a caixa.
+        User? saved = null;
+        _repo.Setup(r => r.AddAsync(It.IsAny<User>())).Callback<User>(u => saved = u).ReturnsAsync((User u) => u);
+        var dto = ValidCreateDto();
+        dto.Name = "  Ana  ";
+
+        await CreateService().CreateAsync(dto);
+
+        Assert.Equal("ana@email.com", saved!.Email);
+        Assert.Equal("Ana", saved.Name);
+    }
+
+    [Fact]
     public async Task CreateAsync_DadosInvalidos_RetornaErrosPorCampo()
     {
         _repo.Setup(r => r.GetByEmail("ana@email.com")).ReturnsAsync(TestData.User());
@@ -52,6 +68,50 @@ public class UserServiceTests
         Assert.Equal(new[] { "name", "birthDate", "email" }, result.FieldErrors.Keys);
         Assert.Equal("Já existe uma conta com esse e-mail.", result.FieldErrors["email"].Single());
         Assert.Equal(3, result.Errors.Count);
+        _repo.Verify(r => r.AddAsync(It.IsAny<User>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData("12345")]
+    [InlineData("Ana123")]
+    [InlineData("@@@")]
+    public async Task CreateAsync_NomeComNumerosOuSimbolos_RetornaErro(string name)
+    {
+        var dto = ValidCreateDto();
+        dto.Name = name;
+
+        var result = await CreateService().CreateAsync(dto);
+
+        Assert.Equal("O nome deve conter apenas letras.", result.FieldErrors["name"].Single());
+        _repo.Verify(r => r.AddAsync(It.IsAny<User>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData("Ana Maria")]
+    [InlineData("João D'Ávila-Souza")]
+    public async Task CreateAsync_NomeComAcentosEspacosEHifen_EhValido(string name)
+    {
+        _repo.Setup(r => r.AddAsync(It.IsAny<User>())).ReturnsAsync((User u) => u);
+        var dto = ValidCreateDto();
+        dto.Name = name;
+
+        var result = await CreateService().CreateAsync(dto);
+
+        Assert.True(result.IsSuccess);
+    }
+
+    [Theory]
+    [InlineData("ana@email")]
+    [InlineData("ana@email.")]
+    [InlineData("ana@.com")]
+    public async Task CreateAsync_EmailSemDominioCompleto_RetornaErro(string email)
+    {
+        var dto = ValidCreateDto();
+        dto.Email = email;
+
+        var result = await CreateService().CreateAsync(dto);
+
+        Assert.Equal("E-mail inválido.", result.FieldErrors["email"].Single());
         _repo.Verify(r => r.AddAsync(It.IsAny<User>()), Times.Never);
     }
 
@@ -75,6 +135,17 @@ public class UserServiceTests
         var result = await CreateService().CreateAsync(dto);
 
         Assert.Equal("Você precisa ter pelo menos 13 anos.", result.FieldErrors["birthDate"].Single());
+    }
+
+    [Fact]
+    public async Task CreateAsync_MaisDe120Anos_RetornaErro()
+    {
+        var dto = ValidCreateDto();
+        dto.Birthday = new DateTime(1800, 1, 1);
+
+        var result = await CreateService().CreateAsync(dto);
+
+        Assert.Equal("Informe uma data de nascimento válida.", result.FieldErrors["birthDate"].Single());
     }
 
     [Fact]
@@ -113,6 +184,71 @@ public class UserServiceTests
 
         Assert.Equal(new[] { "name", "birthday" }, result.FieldErrors.Keys);
         _repo.Verify(r => r.UpdateAsync(It.IsAny<User>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateMeAsync_NomeSoComNumeros_RetornaErro()
+    {
+        var user = TestData.User();
+        _repo.Setup(r => r.GetByIdAsync(user.Id)).ReturnsAsync(user);
+
+        var result = await CreateService().UpdateMeAsync(user.Id,
+            new UpdateUserDTO { Name = "12345", Birthday = new DateTime(1999, 1, 1) });
+
+        Assert.Equal("O nome deve conter apenas letras.", result.FieldErrors["name"].Single());
+        _repo.Verify(r => r.UpdateAsync(It.IsAny<User>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateMeAsync_MenorDe13Anos_RetornaErro()
+    {
+        var user = TestData.User();
+        _repo.Setup(r => r.GetByIdAsync(user.Id)).ReturnsAsync(user);
+
+        var result = await CreateService().UpdateMeAsync(user.Id,
+            new UpdateUserDTO { Name = "Ana", Birthday = DateTime.Today.AddYears(-10) });
+
+        Assert.Equal("Você precisa ter pelo menos 13 anos.", result.FieldErrors["birthday"].Single());
+        _repo.Verify(r => r.UpdateAsync(It.IsAny<User>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateMeAsync_MaisDe120Anos_RetornaErro()
+    {
+        var user = TestData.User();
+        _repo.Setup(r => r.GetByIdAsync(user.Id)).ReturnsAsync(user);
+
+        var result = await CreateService().UpdateMeAsync(user.Id,
+            new UpdateUserDTO { Name = "Ana", Birthday = new DateTime(1800, 1, 1) });
+
+        Assert.Equal("Informe uma data de nascimento válida.", result.FieldErrors["birthday"].Single());
+    }
+
+    [Theory]
+    [InlineData("12345")]
+    [InlineData("@@@")]
+    public async Task UpdateMeAsync_CidadeComNumerosOuSimbolos_RetornaErro(string city)
+    {
+        var user = TestData.User();
+        _repo.Setup(r => r.GetByIdAsync(user.Id)).ReturnsAsync(user);
+
+        var result = await CreateService().UpdateMeAsync(user.Id,
+            new UpdateUserDTO { Name = "Ana", Birthday = new DateTime(1999, 1, 1), City = city });
+
+        Assert.Equal("A cidade deve conter apenas letras.", result.FieldErrors["city"].Single());
+        _repo.Verify(r => r.UpdateAsync(It.IsAny<User>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateMeAsync_CidadeComAcentoEHifen_EhValida()
+    {
+        var user = TestData.User();
+        _repo.Setup(r => r.GetByIdAsync(user.Id)).ReturnsAsync(user);
+
+        var result = await CreateService().UpdateMeAsync(user.Id,
+            new UpdateUserDTO { Name = "Ana", Birthday = new DateTime(1999, 1, 1), City = "São José dos Pinhais" });
+
+        Assert.True(result.IsSuccess);
     }
 
     [Fact]

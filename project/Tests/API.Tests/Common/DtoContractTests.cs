@@ -47,6 +47,7 @@ public class DtoContractTests
         { typeof(CreateCommentDTO), "eventId" },
         { typeof(CreateEventDTO), "dateTimeStart" },
         { typeof(CreateEventDTO), "dateTimeEnd" },
+        { typeof(CreateEventDTO), "maxCapacity" },
         { typeof(CreateEventDTO), "categoryId" },
         { typeof(UpdateEventDTO), "dateTimeStart" },
         { typeof(UpdateEventDTO), "dateTimeEnd" },

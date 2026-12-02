@@ -51,6 +51,27 @@ describe('GenericInput', () => {
     expect(input.classList).not.toContain('bg-surface');
   });
 
+  it('campo bloqueado fica cinza, com cursor de bloqueado e mostra o aviso', () => {
+    const control = new FormControl('ana@email.com');
+    control.disable();
+    fixture.componentRef.setInput('control', control);
+    fixture.componentRef.setInput('hint', 'O e-mail não pode ser alterado');
+    fixture.detectChanges();
+
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    expect(input.disabled).toBe(true);
+    expect(input.classList).toContain('bg-surface-alt');
+    expect(input.classList).toContain('cursor-not-allowed');
+    expect(fixture.nativeElement.textContent).toContain('O e-mail não pode ser alterado');
+  });
+
+  it('o aviso só aparece quando o campo está bloqueado', () => {
+    fixture.componentRef.setInput('hint', 'O e-mail não pode ser alterado');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).not.toContain('O e-mail não pode ser alterado');
+  });
+
   it('exibe o erro do backend quando o controle é inválido e tocado', () => {
     const control = new FormControl('');
     fixture.componentRef.setInput('control', control);
@@ -87,8 +108,17 @@ describe('GenericInput', () => {
         .toBe('Mínimo de 6 caracteres');
     });
 
+    it('valor mínimo e máximo', () => {
+      expect(messageFor({ min: { min: 2, actual: 1 } })).toBe('O valor mínimo é 2');
+      expect(messageFor({ max: { max: 1000, actual: 1001 } })).toBe('O valor máximo é 1000');
+    });
+
     it('e-mail inválido', () => {
       expect(messageFor({ email: true })).toBe('E-mail inválido');
+    });
+
+    it('nome inválido', () => {
+      expect(messageFor({ invalidName: true })).toBe('O nome deve conter apenas letras');
     });
 
     it('senhas diferentes', () => {
