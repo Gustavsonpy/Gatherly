@@ -77,6 +77,29 @@ describe('NewEvent', () => {
     expect(eventService['createEvent']).not.toHaveBeenCalled();
   });
 
+  it('sem categoria não envia e mostra mensagem', () => {
+    const c = create();
+    fillValidForm(c);
+    c.form.patchValue({ category: '' });
+
+    c.submit();
+
+    expect(c.errorMessage()).toBe('Escolha uma categoria');
+    expect(eventService['uploadImage']).not.toHaveBeenCalled();
+    expect(eventService['createEvent']).not.toHaveBeenCalled();
+  });
+
+  it('escolher a categoria apaga a mensagem de categoria', () => {
+    const c = create();
+    fillValidForm(c);
+    c.form.patchValue({ category: '' });
+    c.submit();
+
+    c.selectCategory({ id: 'cat-1', name: 'Esportes' });
+
+    expect(c.errorMessage()).toBeNull();
+  });
+
   it('evento que passa da meia-noite termina no dia seguinte', () => {
     const c = create();
     fillValidForm(c);

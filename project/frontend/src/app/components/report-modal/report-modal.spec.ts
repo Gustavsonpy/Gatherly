@@ -102,6 +102,28 @@ describe('ReportModal', () => {
     expect(toast.error).toHaveBeenCalled();
   });
 
+  it('"Outro" sem descrição não envia e avisa no próprio modal', () => {
+    const c = create().componentInstance;
+
+    c.activateReason(reasons[1]);
+    c.description.set('   ');
+    c.submitReport();
+
+    expect(reportService.createReport).not.toHaveBeenCalled();
+    expect(c.errorMessage()).toBe('Descreva o que aconteceu.');
+    expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it('erro ao enviar mostra o toast de denúncia, não o de avaliação', () => {
+    reportService.createReport.mockReturnValue(throwError(() => ({})));
+    const c = create().componentInstance;
+
+    c.activateReason(reasons[0]);
+    c.submitReport();
+
+    expect(toast.error).toHaveBeenCalledWith('Erro ao enviar a denúncia!');
+  });
+
   it('usa mensagem padrão quando o backend não retorna erros', () => {
     reportService.createReport.mockReturnValue(throwError(() => ({})));
     const c = create().componentInstance;

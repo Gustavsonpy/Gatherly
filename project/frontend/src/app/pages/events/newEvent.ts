@@ -81,6 +81,7 @@ export class NewEvent implements OnInit {
 
     readonly submitting = signal(false);
     readonly errorMessage = signal<string | null>(null);
+    private readonly categoryError = 'Escolha uma categoria';
     
 
     readonly editingId = signal<string | null>(null);
@@ -222,6 +223,9 @@ export class NewEvent implements OnInit {
     selectCategory(category: CategoryModel): void {
         this.categoryValue.set(category);
         this.form.controls.category.setValue(category.id);
+        if (this.errorMessage() === this.categoryError) {
+            this.errorMessage.set(null);
+        }
     }
 
     async onImageSelected(event: Event): Promise<void> {
@@ -310,6 +314,9 @@ export class NewEvent implements OnInit {
 
         if (this.form.invalid) {
             this.form.markAllAsTouched();
+            if (this.form.controls.category.invalid) {
+                this.errorMessage.set(this.categoryError);
+            }
             return;
         }
 

@@ -63,6 +63,11 @@ export class ReportModal implements OnInit {
     const user = this.reportedUser();
     const description = this.description().trim();
 
+    if (!this.isDescriptionOptional() && !description) {
+      this.errorMessage.set('Descreva o que aconteceu.');
+      return;
+    }
+
     const request = user
       ? this.reportService.createReport({
           reportedUserId: user.id,
@@ -92,7 +97,7 @@ export class ReportModal implements OnInit {
         this.errorMessage.set(
           err.error?.errors?.[0] ?? 'Não foi possível enviar a denúncia. Tente novamente.'
         );
-        this.toastService.error(ToasterErrorEventMessage.rating_user);
+        this.toastService.error(ToasterErrorEventMessage.report_user);
       },
     });
   }
