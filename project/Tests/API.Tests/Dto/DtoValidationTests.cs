@@ -11,6 +11,9 @@ namespace API.Tests.Dto;
 // Sem eles, um texto maior que a coluna do banco estoura erro 500.
 public class DtoValidationTests
 {
+    private static readonly string[] TitleAndDescription = { "Title", "Description" };
+    private static readonly string[] RequiredEventFields = { "Title", "Description", "Localization", "City", "UrlImage" };
+
     private static List<string> Errors(object dto)
     {
         var results = new List<ValidationResult>();
@@ -44,7 +47,7 @@ public class DtoValidationTests
         dto.Title = new string('a', 201);
         dto.Description = new string('a', 1001);
 
-        Assert.Equal(new[] { "Title", "Description" }, Errors(dto));
+        Assert.Equal(TitleAndDescription, Errors(dto));
     }
 
     [Fact]
@@ -57,7 +60,7 @@ public class DtoValidationTests
         dto.City = "";
         dto.UrlImage = "";
 
-        Assert.Equal(new[] { "Title", "Description", "Localization", "City", "UrlImage" }, Errors(dto));
+        Assert.Equal(RequiredEventFields, Errors(dto));
     }
 
     [Theory]
@@ -70,7 +73,7 @@ public class DtoValidationTests
         var dto = ValidUpdate();
         dto.MaxCapacity = capacity;
 
-        Assert.Equal(new[] { "MaxCapacity" }, Errors(dto));
+        Assert.Equal("MaxCapacity", Assert.Single(Errors(dto)));
     }
 
     [Fact]
@@ -83,7 +86,7 @@ public class DtoValidationTests
             UrlImage = "http://localhost/uploads/events/a.jpg", MaxCapacity = 1
         };
 
-        Assert.Equal(new[] { "MaxCapacity" }, Errors(dto));
+        Assert.Equal("MaxCapacity", Assert.Single(Errors(dto)));
     }
 
     [Fact]
@@ -91,7 +94,7 @@ public class DtoValidationTests
     {
         var dto = new CreateUserRatingDTO { Rate = 5, Description = new string('a', 301) };
 
-        Assert.Equal(new[] { "Description" }, Errors(dto));
+        Assert.Equal("Description", Assert.Single(Errors(dto)));
     }
 
     [Fact]
@@ -100,8 +103,8 @@ public class DtoValidationTests
         var user = new CreateReportDTO { Reason = ReportReason.Spam, Description = new string('a', 1001) };
         var ev = new CreateEventReportDTO { Reason = ReportReason.Spam, Description = new string('a', 1001) };
 
-        Assert.Equal(new[] { "Description" }, Errors(user));
-        Assert.Equal(new[] { "Description" }, Errors(ev));
+        Assert.Equal("Description", Assert.Single(Errors(user)));
+        Assert.Equal("Description", Assert.Single(Errors(ev)));
     }
 
     [Theory]
@@ -109,6 +112,6 @@ public class DtoValidationTests
     [InlineData("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")]
     public void Categoria_NomeVazioOuMaiorQue100_Erro(string name)
     {
-        Assert.Equal(new[] { "Name" }, Errors(new CreateCategoryDTO { Name = name }));
+        Assert.Equal("Name", Assert.Single(Errors(new CreateCategoryDTO { Name = name })));
     }
 }

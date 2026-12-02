@@ -386,6 +386,8 @@ public class EventServiceTests
         Assert.Equal("Categoria não encontrada.", result.Errors.Single());
     }
 
+    private static readonly string[] InvalidPlaceErrors = { "A cidade deve conter apenas letras.", "Informe um endereço válido." };
+
     [Fact]
     public async Task UpdateAsync_CidadeELocalizacaoInvalidas_RetornaErros()
     {
@@ -396,7 +398,7 @@ public class EventServiceTests
 
         var result = await CreateService().UpdateAsync(ev.Id, dto);
 
-        Assert.Equal(new[] { "A cidade deve conter apenas letras.", "Informe um endereço válido." }, result.Errors);
+        Assert.Equal(InvalidPlaceErrors, result.Errors);
         _events.Verify(r => r.UpdateAsync(It.IsAny<Event>()), Times.Never);
     }
 
