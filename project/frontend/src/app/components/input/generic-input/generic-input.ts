@@ -20,7 +20,9 @@ import { Icon } from '../../icon/icon';
           [placeholder]="placeholder()"
           [class.date-input]="type() === 'date'"
           [class.pr-16]="type() === 'password'"
-          [class]="muted() ? 'bg-surface-alt dark:bg-surface-muted' : 'bg-surface'"
+          [class]="control().disabled
+            ? 'bg-surface-alt dark:bg-surface-muted text-muted cursor-not-allowed'
+            : muted() ? 'bg-surface-alt dark:bg-surface-muted' : 'bg-surface'"
           class="border border-primary-dark rounded-md p-2 text-[12px] w-full"
         />
 
@@ -40,12 +42,16 @@ import { Icon } from '../../icon/icon';
         }
       </div>
 
-      <p
-        class="text-[12px] text-red-500"
-        [class.invisible]="!(control().invalid && control().touched)"
-      >
-        {{ errorText() }}
-      </p>
+      @if (control().disabled && hint()) {
+        <p class="text-[12px] text-subtle">{{ hint() }}</p>
+      } @else {
+        <p
+          class="text-[12px] text-red-500"
+          [class.invisible]="!(control().invalid && control().touched)"
+        >
+          {{ errorText() }}
+        </p>
+      }
     </div>
   `
 })
@@ -58,6 +64,7 @@ export class GenericInput {
   autoComplete = input<string>('off');
   placeholder = input<string>("");
   muted = input<boolean>(false);
+  hint = input<string>('');
 
   passwordVisible = signal(false);
 
