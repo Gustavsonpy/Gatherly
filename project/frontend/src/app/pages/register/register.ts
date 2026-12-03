@@ -12,7 +12,8 @@ interface RegisterForm {
   email: FormControl<string>,
   password: FormControl<string>,
   confirm_password: FormControl<string>,
-  birthDate: FormControl<string>
+  birthDate: FormControl<string>,
+  acceptTerms: FormControl<boolean>
 }
 
 @Component({
@@ -43,6 +44,10 @@ export class Register {
       birthDate: new FormControl('', {
         nonNullable: true,
         validators: [Validators.required]
+      }),
+      acceptTerms: new FormControl(false, {
+        nonNullable: true,
+        validators: [Validators.requiredTrue]
       }),
     },
     { validators: passwordsMatchValidator }

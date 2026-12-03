@@ -49,7 +49,22 @@
                 placeholder="Mínimo 6 caracteres"
               />
           </div>
-          
+
+          <div id="terms-container" class="flex flex-col gap-1">
+            <div class="flex gap-3">
+              <input type="checkbox" id="accept-terms" [formControl]="form.controls.acceptTerms" class="shrink-0 mt-1 accent-primary cursor-pointer">
+              <label for="accept-terms" class="text-sm">
+                Li e estou de acordo com os
+                <a href="/termos" target="_blank" rel="noopener" class="text-primary font-semibold underline">Termos de uso</a>
+                e a
+                <a href="/termos" target="_blank" rel="noopener" class="text-primary font-semibold underline">Política de privacidade</a>
+              </label>
+            </div>
+            @if (form.controls.acceptTerms.invalid && form.controls.acceptTerms.touched) {
+              <span class="text-red-500 text-[12px]" role="alert">Você deve aceitar os Termos de Uso e a Política de Privacidade para continuar.</span>
+            }
+          </div>
+
           @if (errorMessage(); as msg) {
             <span class="text-red-500 text-[12px]" role="alert">{{ msg }}</span>
           }
