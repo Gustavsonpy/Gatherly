@@ -130,13 +130,13 @@
                 />
 
                 <div class="flex flex-col w-full mb-4.5">
-                    <label for="event-image" class="text-sm mb-2">
+                    <span id="event-image-title" class="text-sm mb-2">
                         Imagem do evento <span class="text-red-500">*</span>
-                    </label>
+                    </span>
 
                     <label
                         for="event-image"
-                        class="flex flex-col items-center justify-center
+                        class="relative overflow-hidden flex flex-col items-center justify-center
                             w-full aspect-video
                             bg-primary-light
                             border border-dashed border-primary-accent
@@ -149,7 +149,7 @@
                             <img
                                 [src]="imagePreview()"
                                 alt="Preview da imagem do evento"
-                                class="w-full h-full object-cover"
+                                class="absolute inset-0 w-full h-full object-cover"
                             />
                         } @else {
                             <app-icon name="picture" class="w-8 h-8 text-primary-accent" />
@@ -163,6 +163,7 @@
                     <input
                         id="event-image"
                         type="file"
+                        aria-labelledby="event-image-title"
                         accept="image/*"
                         (change)="onImageSelected($event)"
                         class="hidden"
