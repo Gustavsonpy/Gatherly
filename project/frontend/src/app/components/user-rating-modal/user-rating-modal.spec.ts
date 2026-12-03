@@ -93,4 +93,24 @@ describe('RatingUserModal', () => {
     expect(field?.id).toBeTruthy();
     expect(document.querySelector(`label[for="${field!.id}"]`)).not.toBeNull();
   });
+
+  it('os botões Cancelar e Enviar avaliação têm a mesma largura', () => {
+    create();
+    const buttons = Array.from(document.querySelectorAll('#report-buttons generic-button'));
+
+    expect(buttons.length).toBe(2);
+    buttons.forEach((b) => {
+      expect(b.classList).toContain('flex-1');
+      expect(b.classList).not.toContain('w-full');
+    });
+  });
+
+  it('no celular o modal cabe na tela e rola por dentro', () => {
+    create();
+    const container = document.querySelector('#modal-container')!;
+
+    expect(container.classList).toContain('max-w-[700px]');
+    expect(container.classList).toContain('max-h-[90dvh]');
+    expect(container.classList).toContain('overflow-y-auto');
+  });
 });

@@ -1,23 +1,23 @@
 @if (ratedUser()){
-    <main class="flex min-h-dvh top-0 left-0 right-0 bottom-0 z-50 fixed bg-black/50 items-center justify-center p-5">
-    <div id="modal-container" class="flex flex-col border border-line-strong rounded-md w-[700px] bg-surface p-6 gap-5">
+    <main class="flex min-h-dvh top-0 left-0 right-0 bottom-0 z-50 fixed bg-black/50 items-center justify-center p-3 sm:p-5">
+    <div id="modal-container" class="flex flex-col border border-line-strong rounded-md w-full max-w-[700px] max-h-[90dvh] overflow-y-auto bg-surface p-4 sm:p-6 gap-4 sm:gap-5">
 
-        <div id="user-details" class="flex items-center gap-5">
-            <div id="user-image" class="flex w-30 h-30">
+        <div id="user-details" class="flex items-center gap-3 sm:gap-5">
+            <div id="user-image" class="flex w-16 h-16 sm:w-30 sm:h-30 shrink-0">
                 <img [src]="ratedUser().urlPhoto ?? 'images/default_profile_pic.jpg'" alt="name"
-                    class="object-cover bg-black overflow-hidden rounded-full">
+                    class="w-full h-full object-cover bg-black overflow-hidden rounded-full">
             </div>
 
-            <div id="text-user-container" class="flex flex-col">
-                <span class="text-[12px] text-subtle">Usário avaliado</span>
+            <div id="text-user-container" class="flex flex-col min-w-0 break-words">
+                <span class="text-[12px] text-subtle">Usuário avaliado</span>
                 <span>{{ ratedUser().name }}</span>
             </div>
         </div>
 
-        <div id="event-container" class="flex items-center border border-primary rounded-md bg-primary-light gap-5 p-6">
-            <app-icon name="calendar-sm" class="w-5 h-5"/>
+        <div id="event-container" class="flex items-center border border-primary rounded-md bg-primary-light gap-3 sm:gap-5 p-3 sm:p-6">
+            <app-icon name="calendar-sm" class="w-5 h-5 shrink-0"/>
 
-            <div id="event-info" class="flex flex-col text-[12px]">
+            <div id="event-info" class="flex flex-col min-w-0 break-words text-[12px]">
                 <span class="flex text-muted gap-x-1">Evento: <p class="text-primary">{{ event().title }}</p></span>
                 <span class="flex text-muted gap-x-1"><p>{{ event().dateTimeStart | date: 'dd/MM/yyyy' : 'pt' | titlecase }}</p></span>
                 <span class="flex text-muted gap-x-1"><p>{{ event().localization }}</p></span>
@@ -32,28 +32,28 @@
                     <button class="cursor-pointer" (click)="paintStars(star)">
                         <app-icon
                             [name]="starValue() >= star ? 'star' : 'star-outline'"
-                            class="w-10 h-10 text-primary-dark"
+                            class="w-8 h-8 sm:w-10 sm:h-10 text-primary-dark"
                         />
                     </button>
                 }
             </div>
-            <span>{{ rateFeedback() }}</span>
+            <span class="text-sm">{{ rateFeedback() }}</span>
         </div>
 
-        <div id="description-container" class="flex flex-col h-[15%]">
-            <label for="description">Descreva sobre a sua experiência <span class="text-subtle">(opcional)</span></label>
+        <div id="description-container" class="flex flex-col gap-1">
+            <label for="description" class="text-sm">Descreva sobre a sua experiência <span class="text-subtle">(opcional)</span></label>
             <textarea
                 name="description"
                 id="description"
                 (input)="onDescriptionInput($event)"
-                class="border border-primary-dark rounded-sm w-full h-[125px] p-2 text-[12px]"></textarea>
+                class="border border-primary-dark rounded-sm w-full h-24 sm:h-[125px] p-2 text-[12px]"></textarea>
         </div>
 
         <span class="text-red-500">{{ errorMessage() }}</span>
 
-        <div id="report-buttons" class="flex gap-10">
-            <generic-button variant="secondary" (click)="closed.emit()" class="w-full">Cancelar</generic-button>
-            <generic-button class="w-full"  (click)="submitRating()">Enviar avaliação</generic-button>
+        <div id="report-buttons" class="flex gap-3 sm:gap-10">
+            <generic-button variant="secondary" (click)="closed.emit()" class="flex-1">Cancelar</generic-button>
+            <generic-button class="flex-1" (click)="submitRating()">Enviar avaliação</generic-button>
         </div>
     </div>
 </main>

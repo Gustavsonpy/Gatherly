@@ -30,21 +30,21 @@
         <div id="middle-banner-container" class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 px-4 py-4">
           <div id="important-info-container" class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-x-10">
             <div id="date-time" class="flex gap-2">
-              <app-icon name="calendar-md" class="w-7.5 h-7.5 text-primary-dark" />
+              <app-icon name="calendar-md" class="w-5 h-5 shrink-0 text-primary-dark" />
               <div class="flex flex-col text-[12px]">
                 <span><p>{{ e.dateTimeStart | date: 'EEE, d \'de\' MMM' : '' : 'pt' | titlecase }}</p></span>
                 <span class="text-subtle">{{ e.dateTimeStart | date:'HH:mm' }}</span>
               </div>
             </div>
             <div id="localization" class="flex gap-2">
-              <app-icon name="localization-md" class="w-7.5 h-7.5 text-primary-dark" />
+              <app-icon name="localization-md" class="w-5 h-5 shrink-0 text-primary-dark" />
               <div class="flex flex-col text-[12px]">
                 <span>{{ e.localization }}</span>
                 <span class="text-subtle">{{ e.city }}</span>
               </div>
             </div>
             <div id="vacancies" class="flex gap-2">
-              <app-icon name="people-md" class="w-6 h-6 text-fg" />
+              <app-icon name="people-md" class="w-5 h-5 shrink-0 text-fg" />
               <div class="flex flex-col text-[12px]">
                 <span>{{ participantsCount() }}/{{ e.maxCapacity }}</span>
                 <span class="text-subtle">Vagas</span>

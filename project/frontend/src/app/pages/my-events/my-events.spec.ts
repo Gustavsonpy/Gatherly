@@ -120,4 +120,14 @@ describe('MyEvents', () => {
   it('as abas usam o nome do ícone do app-icon', () => {
     expect(create().componentInstance.tabs.map((t) => t.icon)).toEqual(['calendar-sm', 'in_progress-sm', 'canceled-sm']);
   });
+
+  it('no celular as abas dividem a largura da tela, sem rolagem horizontal', () => {
+    const el: HTMLElement = create().nativeElement;
+    const tablist = el.querySelector('[role="tablist"]')!;
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+
+    expect(tablist.classList).not.toContain('overflow-x-auto');
+    expect(tabs.length).toBeGreaterThan(0);
+    tabs.forEach((tab) => expect(tab.classList).toContain('flex-1'));
+  });
 });
