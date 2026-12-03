@@ -265,4 +265,37 @@ describe('Admin', () => {
     await render();
     expect(el().querySelector('#stats')).toBeNull();
   });
+
+  it('no celular o menu fica em cima do conteúdo, e não ao lado', async () => {
+    await render();
+    const main = el().querySelector('main')!;
+
+    expect(main.classList).toContain('flex-col');
+    expect(main.classList).toContain('md:flex-row');
+  });
+
+  it('no celular as abas dividem a largura da tela, sem rolagem horizontal', async () => {
+    await render();
+    const tablist = el().querySelector('[role="tablist"]')!;
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+
+    expect(tablist.classList).not.toContain('overflow-x-auto');
+    expect(tabs).toHaveLength(4);
+    tabs.forEach((tab) => expect(tab.classList).toContain('flex-1'));
+  });
+
+  it('no celular as tabelas escondem as colunas secundárias', async () => {
+    const hiddenOnMobile = (table: string) =>
+      Array.from(el().querySelectorAll(`#${table} th`))
+        .filter((th) => th.classList.contains('hidden') && th.classList.contains('md:table-cell'))
+        .map((th) => th.textContent?.trim());
+
+    component.setActiveTab('users');
+    await render();
+    expect(hiddenOnMobile('users')).toEqual(['Cidade', 'Cadastro', 'Eventos', 'Denúncias']);
+
+    component.setActiveTab('events');
+    await render();
+    expect(hiddenOnMobile('events')).toEqual(['Organizador', 'Vagas', 'Denúncias']);
+  });
 });

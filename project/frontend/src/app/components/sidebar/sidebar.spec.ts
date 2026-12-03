@@ -114,4 +114,12 @@ describe('Sidebar (admin)', () => {
 
     expect(fixture.nativeElement.querySelector('a[href="/admin"]')?.textContent).toContain('Administração');
   });
+
+  it('no celular, usuário sem foto mostra a foto padrão na barra de cima', async () => {
+    const fixture = await create(() => of({ ...me, urlPhoto: null }));
+    fixture.detectChanges();
+
+    const img: HTMLImageElement = fixture.nativeElement.querySelector('header img[alt="Foto do usuário"]');
+    expect(img.getAttribute('src')).toBe('images/default_profile_pic.jpg');
+  });
 });

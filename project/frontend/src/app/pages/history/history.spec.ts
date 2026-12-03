@@ -60,4 +60,14 @@ describe('HistoryPage', () => {
     expect(c.failed()).toBe(true);
     expect(c.loading()).toBe(false);
   });
+
+  it('no celular as abas dividem a largura da tela, sem rolagem horizontal', () => {
+    const el: HTMLElement = create().nativeElement;
+    const tablist = el.querySelector('[role="tablist"]')!;
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+
+    expect(tablist.classList).not.toContain('overflow-x-auto');
+    expect(tabs.length).toBeGreaterThan(0);
+    tabs.forEach((tab) => expect(tab.classList).toContain('flex-1'));
+  });
 });

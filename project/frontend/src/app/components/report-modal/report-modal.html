@@ -1,27 +1,27 @@
 @if (reportedUser() || reportedEvent()) {
-    <main class="flex min-h-dvh top-0 left-0 right-0 bottom-0 z-50 fixed bg-black/50 items-center justify-center p-5">
-        <div id="modal-container" class="flex flex-col border border-line-strong rounded-md w-[700px] bg-surface p-6 gap-5">
+    <main class="flex min-h-dvh top-0 left-0 right-0 bottom-0 z-50 fixed bg-black/50 items-center justify-center p-3 sm:p-5">
+        <div id="modal-container" class="flex flex-col border border-line-strong rounded-md w-full max-w-[700px] max-h-[90dvh] overflow-y-auto bg-surface p-4 sm:p-6 gap-4 sm:gap-5">
 
             @if (reportedUser(); as user) {
-                <div id="user-details" class="flex items-center gap-5">
-                    <div id="user-image" class="flex w-30 h-30">
+                <div id="user-details" class="flex items-center gap-3 sm:gap-5">
+                    <div id="user-image" class="flex w-16 h-16 sm:w-30 sm:h-30 shrink-0">
                         <img [src]="user.urlPhoto ?? 'images/default_profile_pic.jpg'" [alt]="user.name"
-                            class="object-cover bg-black overflow-hidden rounded-full">
+                            class="w-full h-full object-cover bg-black overflow-hidden rounded-full">
                     </div>
 
-                    <div id="text-user-container" class="flex flex-col">
+                    <div id="text-user-container" class="flex flex-col min-w-0 break-words">
                         <span class="text-[12px] text-subtle">Usuário denunciado</span>
                         <span>{{ user.name }}</span>
                     </div>
                 </div>
             } @else if (reportedEvent(); as ev) {
-                <div id="event-details" class="flex items-center gap-5">
-                    <div id="event-image" class="flex w-40 h-24 shrink-0">
+                <div id="event-details" class="flex items-center gap-3 sm:gap-5">
+                    <div id="event-image" class="flex w-24 h-16 sm:w-40 sm:h-24 shrink-0">
                         <img [src]="ev.urlImage" [alt]="ev.title"
                             class="w-full h-full object-cover bg-black overflow-hidden rounded-md">
                     </div>
 
-                    <div id="text-event-container" class="flex flex-col">
+                    <div id="text-event-container" class="flex flex-col min-w-0 break-words">
                         <span class="text-[12px] text-subtle">Evento denunciado</span>
                         <span>{{ ev.title }}</span>
                         <span class="text-[12px] text-subtle">Organizado por {{ ev.creatorName }}</span>
@@ -29,13 +29,13 @@
                 </div>
             }
 
-            <div id="report-details" class="flex flex-col gap-5">
+            <div id="report-details" class="flex flex-col gap-4 sm:gap-5">
                 <div id="report-detail-header" class="flex flex-col">
-                    <h2 class="text-md font-semibold">Qual o motivo da denúncia?</h2>
+                    <h2 class="text-sm sm:text-base font-semibold">Qual o motivo da denúncia?</h2>
                     <p class="text-xs text-muted mt-1">Selecione a opção que melhor descreve o problema</p>
                 </div>
 
-                <div id="reports" class="flex flex-col gap-3">
+                <div id="reports" class="flex flex-col gap-2 sm:gap-3">
                     @for (reason of reportReasons(); track reason.id){
                         <button 
                             type="button"
@@ -45,20 +45,20 @@
                                 'bg-primary-lighter border-primary-accent' : selectedReason()?.id === reason.id,
                                 'bg-surface border-fg' : selectedReason()?.id !== reason.id
                             }"
-                            class="flex border rounded-md items-center gap-5 p-2 cursor-pointer" (click)="activateReason(reason)"
+                            class="flex border rounded-md items-center gap-3 sm:gap-5 p-2 text-left cursor-pointer" (click)="activateReason(reason)"
                         >
-                            <input type="radio" name="report" value="report.id" [checked]="selectedReason()?.id === reason.id" class="accent-primary">
-                            <app-icon [name]="reason.icon" class="w-5 h-5"/>
-                            <div id="reason" class="flex flex-col text-sm items-start">
+                            <input type="radio" name="report" value="report.id" [checked]="selectedReason()?.id === reason.id" class="accent-primary shrink-0">
+                            <app-icon [name]="reason.icon" class="w-5 h-5 shrink-0"/>
+                            <div id="reason" class="flex flex-col text-sm items-start min-w-0">
                                 <p class="font-semibold">{{ reason.name }}</p>
-                                <p>{{ reason.description }}</p>
+                                <p class="text-xs text-muted">{{ reason.description }}</p>
                             </div>
                         </button>
                     }
                 </div>
 
-                <div id="description-container" class="flex flex-col h-[15%]">
-                    <label for="description">Descreva o que aconteceu
+                <div id="description-container" class="flex flex-col gap-1">
+                    <label for="description" class="text-sm">Descreva o que aconteceu
                         @if (isDescriptionOptional()) {
                             <span class="text-subtle">(opcional)</span>
                         }@else {
@@ -69,14 +69,14 @@
                         name="description"
                         id="description"
                         (input)="onDescriptionInput($event)"
-                        class="border border-primary-dark rounded-sm w-full h-[125px] p-2 text-[12px]"></textarea>
+                        class="border border-primary-dark rounded-sm w-full h-24 sm:h-[125px] p-2 text-[12px]"></textarea>
                 </div>
 
                 <span class="text-red-500">{{ errorMessage() }}</span>
 
-                <div id="report-buttons" class="flex gap-10">
-                    <generic-button variant="secondary" (click)="closed.emit()" class="w-full">Cancelar</generic-button>
-                    <generic-button class="w-full" [disabled]="!selectedReason() || loading()" (click)="submitReport()">Enviar a denúncia</generic-button>
+                <div id="report-buttons" class="flex gap-3 sm:gap-10">
+                    <generic-button variant="secondary" (click)="closed.emit()" class="flex-1">Cancelar</generic-button>
+                    <generic-button class="flex-1" [disabled]="!selectedReason() || loading()" (click)="submitReport()">Enviar a denúncia</generic-button>
                 </div>
             </div>
         </div>

@@ -152,4 +152,32 @@ describe('ReportModal', () => {
 
     expect(buttons().map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true']);
   });
+
+  it('no celular o modal cabe na tela e rola por dentro', () => {
+    const el: HTMLElement = create().nativeElement;
+    const container = el.querySelector('#modal-container')!;
+
+    expect(container.classList).toContain('max-w-[700px]');
+    expect(container.classList).toContain('max-h-[90dvh]');
+    expect(container.classList).toContain('overflow-y-auto');
+  });
+
+  it('os textos dos motivos ficam alinhados à esquerda', () => {
+    const el: HTMLElement = create().nativeElement;
+    const buttons = Array.from(el.querySelectorAll('button[aria-pressed]'));
+
+    expect(buttons.length).toBe(2);
+    buttons.forEach((b) => expect(b.classList).toContain('text-left'));
+  });
+
+  it('os botões Cancelar e Enviar a denúncia têm a mesma largura', () => {
+    const el: HTMLElement = create().nativeElement;
+    const buttons = Array.from(el.querySelectorAll('#report-buttons generic-button'));
+
+    expect(buttons.length).toBe(2);
+    buttons.forEach((b) => {
+      expect(b.classList).toContain('flex-1');
+      expect(b.classList).not.toContain('w-full');
+    });
+  });
 });

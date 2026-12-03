@@ -1,3 +1,4 @@
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
@@ -148,5 +149,46 @@ describe('NewEvent', () => {
     expect(eventService['updateEvent']).toHaveBeenCalledWith('e1', expect.anything());
     expect(navigate).toHaveBeenCalledWith(['/events', 'e1']);
     expect(toast.success).toHaveBeenCalled();
+  });
+
+  /** Renderiza o template real, sem os componentes filhos: os testes olham só o quadro da imagem. */
+  function renderTemplate() {
+    TestBed.configureTestingModule({
+      imports: [NewEvent],
+      providers: [
+        { provide: Router, useValue: { navigate } },
+        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => null } } } },
+        { provide: CategoryService, useValue: { getCategories: () => of([]) } },
+        { provide: EventService, useValue: eventService },
+        { provide: PlaceProvider, useValue: {} },
+        { provide: ToastService, useValue: toast },
+      ],
+    });
+    TestBed.overrideComponent(NewEvent, { set: { imports: [], schemas: [NO_ERRORS_SCHEMA] } });
+    return TestBed.createComponent(NewEvent);
+  }
+
+  it('a imagem escolhida fica dentro do quadro de seleção', () => {
+    const fixture = renderTemplate();
+    fixture.componentInstance.imagePreview.set('blob:foto');
+    fixture.detectChanges();
+
+    const frame = (fixture.nativeElement as HTMLElement).querySelector('label[for="event-image"].aspect-video')!;
+    const img = frame.querySelector('img')!;
+
+    expect(frame.classList).toContain('relative');
+    expect(frame.classList).toContain('overflow-hidden');
+    expect(img.classList).toContain('absolute');
+    expect(img.classList).toContain('inset-0');
+  });
+
+  it('só o quadro abre a seleção de imagem, o título não', () => {
+    const fixture = renderTemplate();
+    fixture.detectChanges();
+
+    const labels = (fixture.nativeElement as HTMLElement).querySelectorAll('label[for="event-image"]');
+
+    expect(labels).toHaveLength(1);
+    expect(labels[0].classList).toContain('aspect-video');
   });
 });
