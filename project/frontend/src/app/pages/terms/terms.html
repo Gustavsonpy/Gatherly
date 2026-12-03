@@ -1,0 +1,85 @@
+<main class="flex min-h-dvh justify-center bg-primary p-4 md:p-8">
+  <article class="flex flex-col gap-8 w-full max-w-3xl rounded-2xl bg-surface p-6 md:p-10 text-sm leading-relaxed">
+    <header class="flex flex-col gap-2">
+      <div class="flex items-center">
+        <img src="images/logos/logo_gatherly.png" class="w-12 h-12" alt="Logo Gatherly">
+        <span class="font-bold">Gatherly</span>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-bold">Termos de uso e política de privacidade</h1>
+      <p class="text-xs text-muted">Última atualização: {{ lastUpdate }}</p>
+    </header>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-lg font-semibold">Termos de uso</h2>
+
+      <h3 class="font-semibold">1. O que é o Gatherly</h3>
+      <p>O Gatherly é uma plataforma para criar, descobrir e participar de eventos informais, como esportes entre amigos, encontros e atividades em grupo. O Gatherly não organiza os eventos: cada evento é de responsabilidade de quem o criou.</p>
+
+      <h3 class="font-semibold">2. Quem pode usar</h3>
+      <p>Para criar uma conta é preciso ter <strong>13 anos ou mais</strong>. Você é responsável por manter sua senha em segredo e pelas ações feitas com a sua conta.</p>
+
+      <h3 class="font-semibold">3. Conduta esperada</h3>
+      <ul class="list-disc pl-5 flex flex-col gap-1">
+        <li>Criar eventos reais, com data, local e descrição verdadeiros.</li>
+        <li>Tratar os outros usuários com respeito em comentários e avaliações.</li>
+        <li>Não publicar conteúdo ofensivo, discriminatório, enganoso ou spam.</li>
+        <li>Não se passar por outra pessoa.</li>
+      </ul>
+
+      <h3 class="font-semibold">4. Denúncias e moderação</h3>
+      <p>Qualquer usuário pode denunciar um evento ou outro usuário. Os administradores analisam as denúncias e podem cancelar eventos, remover comentários e <strong>suspender contas</strong> que descumpram estes termos. Uma conta suspensa perde o acesso à plataforma.</p>
+
+      <h3 class="font-semibold">5. Segurança nos encontros</h3>
+      <p>Os eventos acontecem fora da plataforma. Prefira locais públicos, confira as avaliações dos participantes e use o bom senso ao encontrar pessoas que você não conhece. O Gatherly não se responsabiliza pelo que acontece durante os eventos.</p>
+
+      <h3 class="font-semibold">6. Alterações</h3>
+      <p>Estes termos podem ser atualizados. A data da última atualização aparece no topo desta página.</p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-lg font-semibold">Política de privacidade</h2>
+      <p>Esta política explica quais dados pessoais o Gatherly coleta, por que e como eles são protegidos, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+
+      <h3 class="font-semibold">1. Dados coletados e finalidade</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border border-line">
+          <thead class="bg-surface-muted">
+            <tr>
+              <th class="p-2 font-semibold">Dado</th>
+              <th class="p-2 font-semibold">Para que é usado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-line"><td class="p-2">Nome, foto, descrição e cidade</td><td class="p-2">Seu perfil, que outros usuários veem, e a sugestão de eventos na sua cidade</td></tr>
+            <tr class="border-t border-line"><td class="p-2">E-mail</td><td class="p-2">Login na plataforma. Não é exibido para outros usuários</td></tr>
+            <tr class="border-t border-line"><td class="p-2">Data de nascimento</td><td class="p-2">Garantir a idade mínima de 13 anos. Não é exibida para outros usuários</td></tr>
+            <tr class="border-t border-line"><td class="p-2">Senha</td><td class="p-2">Autenticação. Guardamos apenas uma versão criptografada (hash), nunca a senha em si</td></tr>
+            <tr class="border-t border-line"><td class="p-2">Eventos, participações, comentários e avaliações</td><td class="p-2">Funcionamento da plataforma</td></tr>
+            <tr class="border-t border-line"><td class="p-2">Denúncias</td><td class="p-2">Moderação e segurança da comunidade</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O Gatherly <strong>não coleta</strong> documentos, telefone nem a sua localização em tempo real.</p>
+
+      <h3 class="font-semibold">2. Compartilhamento</h3>
+      <p>Seus dados não são vendidos nem compartilhados com terceiros para publicidade. Eles ficam armazenados em servidores de nuvem contratados para hospedar a plataforma.</p>
+
+      <h3 class="font-semibold">3. Segurança</h3>
+      <p>A comunicação com a plataforma é feita por conexão segura (HTTPS), as senhas são armazenadas apenas como hash e cada usuário só consegue alterar os próprios dados e eventos.</p>
+
+      <h3 class="font-semibold">4. Seus direitos</h3>
+      <ul class="list-disc pl-5 flex flex-col gap-1">
+        <li><strong>Acesso e correção:</strong> você pode ver e alterar seus dados a qualquer momento na tela de Configurações.</li>
+        <li><strong>Exclusão:</strong> você pode pedir a exclusão da sua conta e dos seus dados pessoais pelo e-mail <a href="mailto:gatherlyctl@gmail.com" class="text-primary font-semibold underline">gatherlyctl&#64;gmail.com</a>. Os dados serão removidos ou anonimizados, salvo quando a lei exigir que sejam mantidos.</li>
+      </ul>
+
+      <h3 class="font-semibold">5. Contato</h3>
+      <p>Dúvidas sobre estes termos ou sobre os seus dados: <a href="mailto:gatherlyctl@gmail.com" class="text-primary font-semibold underline">gatherlyctl&#64;gmail.com</a>.</p>
+    </section>
+
+    <footer class="flex flex-col sm:flex-row gap-3 sm:justify-between text-xs text-muted border-t border-line pt-4">
+      <span>Ao criar sua conta, você declara que leu e concorda com estes termos.</span>
+      <a href="/register" class="text-primary font-semibold">Voltar para o cadastro</a>
+    </footer>
+  </article>
+</main>

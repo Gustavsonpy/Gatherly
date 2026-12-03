@@ -15,6 +15,11 @@ export const routes: Routes = [
       import('./pages/register/register').then((r) => r.Register),
   },
   {
+    path: 'termos',
+    loadComponent: () =>
+      import('./pages/terms/terms').then((t) => t.Terms),
+  },
+  {
     path: 'events',
     canActivate: [authGuard],
     loadComponent: () =>

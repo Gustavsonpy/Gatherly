@@ -15,6 +15,7 @@ describe('Register', () => {
     password: '123456',
     confirm_password: '123456',
     birthDate: '2000-01-01',
+    acceptTerms: true,
   };
 
   function create() {
@@ -136,5 +137,50 @@ describe('Register', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Erro no servidor.');
+  });
+
+  it('não envia sem aceitar os termos de uso', () => {
+    const c = create();
+    c.form.setValue({ ...validForm, acceptTerms: false });
+
+    c.submit();
+
+    expect(c.form.controls.acceptTerms.hasError('required')).toBe(true);
+    expect(userService.create).not.toHaveBeenCalled();
+  });
+
+  it('avisa na tela quando tenta criar a conta sem aceitar os termos', () => {
+    const fixture = TestBed.configureTestingModule({
+      imports: [Register],
+      providers: [
+        { provide: UserService, useValue: userService },
+        { provide: Router, useValue: router },
+      ],
+    }).createComponent(Register);
+    fixture.componentInstance.form.setValue({ ...validForm, acceptTerms: false });
+
+    fixture.componentInstance.submit();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Você deve aceitar os Termos de Uso e a Política de Privacidade para continuar.');
+  });
+
+  it('o checkbox dos termos tem um label associado', () => {
+    create();
+    const checkbox = document.querySelector<HTMLInputElement>('input[type="checkbox"]#accept-terms');
+
+    expect(checkbox).not.toBeNull();
+    expect(document.querySelector('label[for="accept-terms"]')).not.toBeNull();
+  });
+
+  it('os links dos termos abrem a página /termos em uma nova aba', () => {
+    create();
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href="/termos"]'));
+
+    expect(links.map((a) => a.textContent?.trim())).toEqual(['Termos de uso', 'Política de privacidade']);
+    links.forEach((a) => {
+      expect(a.target).toBe('_blank');
+      expect(a.rel).toContain('noopener');
+    });
   });
 });
