@@ -10,7 +10,7 @@
         <img src="images/logos/logo_gatherly.png" class="w-9 h-9" alt="Logo Gatherly">
         <span class="font-medium">Gatherly</span>
     </a>
-    <img src="{{ userPhoto() }}" alt="" class="w-8 h-8 rounded-full object-cover bg-black">
+    <img [src]="userPhoto() ?? 'images/default_profile_pic.jpg'" alt="Foto do usuário" class="w-8 h-8 rounded-full object-cover bg-black">
 </header>
 
 <!-- Fundo escuro atrás do menu aberto no celular; clicar fecha o menu -->
